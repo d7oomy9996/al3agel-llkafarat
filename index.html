@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>سجل عملاء العقيل للكفرات</title>
+
+    <!-- وسوم iOS Safari لتثبيت الموقع كتطبيق على الشاشة الرئيسية -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="العقيل للكفرات">
+    <meta name="theme-color" content="#111827">
+
+    <!-- أيقونة افتراضية يتم تحديثها ديناميكياً عبر Canvas لضمان أعلى دقة على شاشة الآيفون -->
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="">
+    <link id="favicon-link" rel="icon" type="image/png" href="">
+
+    <!-- خط Tajawal العربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+                    },
+                    colors: {
+                        bgMain: '#F8FAFC',
+                        charcoal: '#111827',
+                        vipGold: '#D97706',
+                        vipSoft: '#FEF3C7',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F8FAFC;
+            color: #111827;
+            overscroll-behavior-y: none;
+        }
+        .safe-top {
+            padding-top: max(0.85rem, env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+        }
+        @keyframes sheetUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-sheet {
+            animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade {
+            animation: fadeIn 0.18s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-200/70 antialiased selection:bg-amber-200">
+
+    <!-- الحاوية الرئيسية بمقاس الجوال -->
+    <div class="relative mx-auto w-full max-w-[480px] min-h-screen bg-bgMain shadow-xl flex flex-col">
+
+        <!-- 1. الترويسة العلوية المختصرة -->
+        <header class="bg-charcoal text-white safe-top px-4 pb-3.5">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight leading-snug">سجل عملاء العقيل للكفرات</h1>
+                    <p id="total-count-label" class="text-xs text-slate-400 font-medium mt-0.5">0 عميل مسجل</p>
+                </div>
+                <!-- زر النسخ الاحتياطي الوحيد على اليسار -->
+                <button onclick="openBackupModal()" title="النسخ الاحتياطي" aria-label="النسخ الاحتياطي"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-100 text-xs font-bold border border-slate-700 transition">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                    </svg>
+                    <span>نسخ احتياطي</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. شريط البحث والفلترة الثابت بالأعلى -->
+        <div class="sticky top-0 z-20 bg-bgMain/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3 space-y-2.5">
+            <!-- حقل البحث الفوري -->
+            <div class="relative">
+                <input type="text" id="search-input" oninput="renderList()"
+                    placeholder="ابحث بالجوال، السيارة، المقاس، الاسم، الملاحظات..."
+                    class="w-full bg-white text-sm rounded-xl py-3 pr-10 pl-9 border border-slate-200 shadow-2xs focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal placeholder:text-slate-400">
+                <svg class="w-4.5 h-4.5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <button id="clear-search-btn" onclick="clearSearch()" aria-label="مسح البحث"
+                    class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-100 text-slate-500 text-xs font-bold flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- فلتران بسيطان فقط: الكل | عميل قوي ⭐ -->
+            <div class="flex gap-2">
+                <button onclick="setFilter('all')" id="filter-all"
+                    class="flex-1 py-2 rounded-xl text-xs font-extrabold transition text-center">
+                    الكل
+                </button>
+                <button onclick="setFilter('vip')" id="filter-vip"
+                    class="flex-1 py-2 rounded-xl text-xs font-extrabold transition text-center">
+                    عميل قوي ⭐
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. قائمة بطاقات العملاء -->
+        <main class="flex-1 px-4 pt-3 pb-28">
+            <div id="customers-list" class="space-y-3"></div>
+
+            <!-- الحالة الفارغة -->
+            <div id="empty-state" class="hidden text-center py-16 px-6">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-2xl shadow-2xs mb-3">
+                    📋
+                </div>
+                <h2 id="empty-title" class="text-sm font-extrabold text-charcoal">لا يوجد عملاء مسجلين بعد</h2>
+                <p id="empty-desc" class="text-xs text-slate-500 mt-1">اضغط على زر "تسجيل عميل جديد" بالأسفل لإضافة أول عميل.</p>
+            </div>
+        </main>
+
+        <!-- زر الإضافة الثابت بالأسفل -->
+        <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-gradient-to-t from-bgMain via-bgMain/95 to-transparent pt-3 px-4 safe-bottom z-20 pointer-events-none">
+            <button onclick="openAddModal()"
+                class="pointer-events-auto w-full py-3.5 rounded-2xl bg-charcoal hover:bg-slate-800 active:scale-[0.98] text-white font-extrabold text-sm shadow-lg shadow-slate-900/20 flex items-center justify-center gap-2 transition">
+                <span class="text-lg leading-none">+</span>
+                <span>تسجيل عميل جديد</span>
+            </button>
+        </div>
+
+        <!-- ================= 4. نافذة إضافة / تعديل عميل (Bottom Sheet) ================= -->
+        <div id="form-modal" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px] flex items-end justify-center animate-fade">
+            <div class="bg-white w-full max-w-[480px] max-h-[92vh] rounded-t-3xl flex flex-col overflow-hidden animate-sheet shadow-2xl">
+                <!-- شريط سحب ورأس النافذة -->
+                <div class="px-5 pt-3 pb-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
+                    <h2 id="modal-title" class="text-base font-extrabold text-charcoal">تسجيل عميل جديد</h2>
+                    <button onclick="closeFormModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm flex items-center justify-center">✕</button>
+                </div>
+
+                <!-- النموذج -->
+                <form id="customer-form" onsubmit="handleSaveCustomer(event)" class="p-5 overflow-y-auto space-y-4">
+                    <input type="hidden" id="edit-id">
+
+                    <!-- الحقول الإلزامية -->
+                    <div class="space-y-3.5">
+                        <!-- رقم الجوال -->
+                        <div>
+                            <label for="f-phone" class="block text-xs font-extrabold text-charcoal mb-1.5">
+                                رقم الجوال <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="tel" id="f-phone" required inputmode="tel" dir="ltr" oninput="checkDuplicatePhone()"
+                                placeholder="05XXXXXXXX"
+                                class="w-full text-right bg-bgMain rounded-xl px-3.5 py-3 text-base font-bold border border-slate-200 focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal">
+                            <!-- تنبيه التكرار الذكي -->
+                            <div id="duplicate-box" class="hidden mt-2 p-2.5 rounded-xl bg-vipSoft border border-amber-300 flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-amber-900">⚠️ هذا الرقم مسجل مسبقاً!</span>
+                                <button type="button" id="open-dup-btn" class="shrink-0 px-3 py-1.5 rounded-lg bg-vipGold text-white text-xs font-extrabold">فتح السجل</button>
+                            </div>
+                        </div>
+
+                        <!-- السيارة / الموتر -->
+                        <div>
+                            <label for="f-car" class="block text-xs font-extrabold text-charcoal mb-1.5">
+                                السيارة / الموتر <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="text" id="f-car" required placeholder="مثال: كامري 2023، لاندكروزر 2022"
+                                class="w-full bg-bgMain rounded-xl px-3.5 py-3 text-sm font-medium border border-slate-200 focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal">
+                        </div>
+
+                        <!-- مقاس الكفرات -->
+                        <div>
+                            <label for="f-size" class="block text-xs font-extrabold text-charcoal mb-1.5">
+                                مقاس الكفرات <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="text" id="f-size" required dir="ltr" placeholder="215/55 R17"
+                                class="w-full text-right bg-bgMain rounded-xl px-3.5 py-3 text-base font-extrabold tracking-wide border border-slate-200 focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal">
+                        </div>
+                    </div>
+
+                    <!-- فاصل البيانات الاختيارية -->
+                    <div class="pt-3 border-t border-slate-200 space-y-3.5">
+                        <p class="text-xs font-extrabold text-slate-400">بيانات إضافية (اختياري)</p>
+
+                        <!-- مفتاح تبديل عميل قوي ومميز -->
+                        <label class="flex items-center justify-between p-3.5 rounded-xl bg-vipSoft/60 border border-amber-200/80 cursor-pointer">
+                            <span class="text-xs font-extrabold text-amber-950">عميل قوي ومميز للمحل ⭐</span>
+                            <div class="relative inline-flex items-center">
+                                <input type="checkbox" id="f-vip" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-vipGold transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:-translate-x-5 shadow-inner"></div>
+                            </div>
+                        </label>
+
+                        <!-- اسم العميل -->
+                        <div>
+                            <label for="f-name" class="block text-xs font-bold text-slate-600 mb-1.5">اسم العميل</label>
+                            <input type="text" id="f-name" placeholder="مثال: أبو محمد"
+                                class="w-full bg-bgMain rounded-xl px-3.5 py-2.5 text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal">
+                        </div>
+
+                        <!-- نوع / ماركة الكفرات -->
+                        <div>
+                            <label for="f-brand" class="block text-xs font-bold text-slate-600 mb-1.5">نوع / ماركة الكفرات</label>
+                            <input type="text" id="f-brand" placeholder="مثال: ميشلان، دنلوب، بريجستون"
+                                class="w-full bg-bgMain rounded-xl px-3.5 py-2.5 text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal">
+                        </div>
+
+                        <!-- ملاحظات -->
+                        <div>
+                            <label for="f-notes" class="block text-xs font-bold text-slate-600 mb-1.5">ملاحظات</label>
+                            <textarea id="f-notes" rows="2" placeholder="أي ملاحظة خاصة تذكرك بالعميل..."
+                                class="w-full bg-bgMain rounded-xl px-3.5 py-2.5 text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- أزرار الحفظ والحذف -->
+                    <div class="pt-2 safe-bottom space-y-2.5">
+                        <button type="submit"
+                            class="w-full py-3.5 rounded-xl bg-charcoal hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold text-sm transition">
+                            حفظ البيانات
+                        </button>
+                        <button type="button" id="delete-record-btn" onclick="askDeleteCustomer()"
+                            class="hidden w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition">
+                            حذف هذا العميل
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= 5. نافذة النسخ الاحتياطي (Backup & Restore) ================= -->
+        <div id="backup-modal" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center animate-fade">
+            <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 safe-bottom space-y-4 animate-sheet shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h2 class="text-base font-extrabold text-charcoal">النسخ الاحتياطي والاسترجاع</h2>
+                    <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm flex items-center justify-center">✕</button>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- زر حفظ نسخة احتياطية -->
+                    <button onclick="exportBackup()"
+                        class="w-full py-3.5 px-4 rounded-xl bg-charcoal hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
+                        <span>☁️</span>
+                        <span>حفظ نسخة احتياطية (قوقل درايف / الملفات)</span>
+                    </button>
+
+                    <!-- زر استرجاع نسخة محفوظة -->
+                    <label class="w-full py-3.5 px-4 rounded-xl bg-bgMain hover:bg-slate-100 active:scale-[0.99] text-charcoal border border-slate-200 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer transition">
+                        <span>📥</span>
+                        <span>استرجاع نسخة محفوظة</span>
+                        <input type="file" id="restore-input" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden">
+                    </label>
+                </div>
+
+                <!-- نصيحة مختصرة من سطرين للحفظ في قوقل درايف -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-600 leading-relaxed">
+                    <strong>طريقة الحفظ المجاني في قوقل درايف:</strong> اضغط "حفظ نسخة احتياطية" ثم اختر تطبيق <strong>Google Drive</strong> (أو "حفظ في الملفات") من قائمة المشاركة في الآيفون.
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= نافذة التأكيد المخصصة (بديل confirm) ================= -->
+        <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4 animate-fade">
+            <div class="bg-white w-full max-w-[340px] rounded-2xl p-5 space-y-4 shadow-2xl text-center">
+                <h3 id="confirm-title" class="text-base font-extrabold text-charcoal">تأكيد</h3>
+                <p id="confirm-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+                <div id="confirm-btns" class="flex gap-2"></div>
+            </div>
+        </div>
+
+        <!-- ================= إشعار Toast ================= -->
+        <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold whitespace-nowrap">
+            <span id="toast-text"></span>
+        </div>
+
+    </div>
+
+    <script>
+        /* ============================================================
+           الحالة والتخزين المحلي - سجل عملاء العقيل للكفرات
+           ============================================================ */
+        const STORAGE_KEY = 'alaqeel_private_notebook_v1';
+        let customers = [];
+        let activeFilter = 'all';
+        let toastTimeout = null;
+
+        /* توليد أيقونة تطبيق عالية الدقة ديناميكياً لـ iOS Home Screen */
+        function generateAppIcon() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 180;
+                canvas.height = 180;
+                const ctx = canvas.getContext('2d');
+
+                // خلفية فحمية داكنة
+                ctx.fillStyle = '#111827';
+                ctx.fillRect(0, 0, 180, 180);
+
+                // دائرة إطار خارجي
+                ctx.strokeStyle = '#D97706';
+                ctx.lineWidth = 14;
+                ctx.setLineDash([18, 9]);
+                ctx.beginPath();
+                ctx.arc(90, 90, 56, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // دائرة داخلية
+                ctx.setLineDash([]);
+                ctx.strokeStyle = '#F8FAFC';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(90, 90, 34, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // حرف "ع" في المنتصف (العقيل)
+                ctx.fillStyle = '#F8FAFC';
+                ctx.font = 'bold 42px Tajawal, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('ع', 90, 92);
+
+                const dataUrl = canvas.toDataURL('image/png');
+                document.getElementById('apple-touch-icon').href = dataUrl;
+                document.getElementById('favicon-link').href = dataUrl;
+            } catch (e) {
+                console.error('Icon generation skipped:', e);
+            }
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                customers = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(customers)) customers = [];
+            } catch (e) {
+                customers = [];
+            }
+        }
+
+        function persistData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+            } catch (e) {
+                showToast('تعذر الحفظ: ذاكرة المتصفح ممتلئة');
+            }
+        }
+
+        /* ============================================================
+           العرض والبحث والفلترة
+           ============================================================ */
+        function setFilter(filter) {
+            activeFilter = filter;
+            updateFilterButtons();
+            renderList();
+        }
+
+        function updateFilterButtons() {
+            const btnAll = document.getElementById('filter-all');
+            const btnVip = document.getElementById('filter-vip');
+
+            if (activeFilter === 'all') {
+                btnAll.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-charcoal text-white shadow-xs transition text-center';
+                btnVip.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 transition text-center';
+            } else {
+                btnAll.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 transition text-center';
+                btnVip.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-vipGold text-white shadow-xs transition text-center';
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            renderList();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatPhoneDisplay(phone) {
+            const clean = String(phone || '').replace(/\s+/g, '');
+            if (clean.length === 10 && clean.startsWith('05')) {
+                return `${clean.slice(0, 3)} ${clean.slice(3, 6)} ${clean.slice(6)}`;
+            }
+            return clean;
+        }
+
+        function renderList() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            document.getElementById('clear-search-btn').classList.toggle('hidden', query.length === 0);
+
+            // تحديث العداد الإجمالي
+            const total = customers.length;
+            document.getElementById('total-count-label').textContent =
+                total === 0 ? 'لا يوجد عملاء مسجلين' : (total === 1 ? 'عميل واحد مسجل' : `${total} عميل مسجل`);
+
+            // التصفية
+            const filtered = customers.filter(c => {
+                if (activeFilter === 'vip' && !c.isVip) return false;
+                if (!query) return true;
+                const hay = `${c.phone} ${c.car} ${c.tireSize} ${c.name || ''} ${c.brand || ''} ${c.notes || ''}`.toLowerCase();
+                return hay.includes(query);
+            });
+
+            const listEl = document.getElementById('customers-list');
+            const emptyEl = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                if (customers.length > 0) {
+                    document.getElementById('empty-title').textContent = 'لا توجد نتائج مطابقة';
+                    document.getElementById('empty-desc').textContent = 'جرّب البحث برقم جوال أو اسم سيارة آخر.';
+                } else {
+                    document.getElementById('empty-title').textContent = 'لا يوجد عملاء مسجلين بعد';
+                    document.getElementById('empty-desc').textContent = 'اضغط على زر "تسجيل عميل جديد" بالأسفل لإضافة أول عميل.';
+                }
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+
+            listEl.innerHTML = filtered.map(c => {
+                const vipBorder = c.isVip ? 'border-amber-300 ring-1 ring-amber-200/60' : 'border-slate-200/80';
+                const vipBadge = c.isVip
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-vipSoft text-vipGold">⭐ عميل قوي</span>`
+                    : '';
+
+                // بناء التفاصيل الاختيارية فقط إذا كانت مملوءة
+                const optionalParts = [];
+                if (c.name) optionalParts.push(`<span class="font-bold text-slate-700">${escapeHtml(c.name)}</span>`);
+                if (c.brand) optionalParts.push(`<span class="text-slate-500">الكفر: ${escapeHtml(c.brand)}</span>`);
+
+                return `
+                <article onclick="openEditModal('${c.id}')"
+                    class="bg-white rounded-2xl p-4 border ${vipBorder} shadow-2xs active:scale-[0.99] transition cursor-pointer space-y-2.5">
+                    <!-- الصف العلوي: السيارة + مقاس الكفرات -->
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-base font-extrabold text-charcoal leading-tight">${escapeHtml(c.car)}</h3>
+                                ${vipBadge}
+                            </div>
+                        </div>
+                        <span dir="ltr" class="shrink-0 px-2.5 py-1 rounded-lg bg-charcoal text-white text-xs font-extrabold tracking-wide">
+                            ${escapeHtml(c.tireSize)}
+                        </span>
+                    </div>
+
+                    <!-- الصف الأوسط: رقم الجوال مع زر نسخ سريع -->
+                    <div class="flex items-center justify-between bg-bgMain rounded-xl px-3 py-2 border border-slate-100">
+                        <span dir="ltr" class="text-sm font-extrabold text-charcoal tracking-wide">${escapeHtml(formatPhoneDisplay(c.phone))}</span>
+                        <button type="button" onclick="copyPhone(event, '${escapeHtml(c.phone)}')"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 active:bg-charcoal active:text-white text-[11px] font-bold transition">
+                            نسخ الرقم
+                        </button>
+                    </div>
+
+                    <!-- التفاصيل الاختيارية إن وجدت -->
+                    ${optionalParts.length > 0 ? `
+                        <div class="flex items-center justify-between flex-wrap gap-2 text-xs pt-0.5">
+                            ${optionalParts.join('<span class="text-slate-300">•</span>')}
+                        </div>
+                    ` : ''}
+
+                    ${c.notes ? `
+                        <p class="text-xs text-slate-600 bg-slate-50 rounded-lg px-2.5 py-2 border border-slate-100 leading-relaxed">
+                            ${escapeHtml(c.notes)}
+                        </p>
+                    ` : ''}
+
+                    ${c.dateAdded ? `
+                        <div class="text-[10px] text-slate-400 font-medium text-left" dir="ltr">
+                            ${escapeHtml(c.dateAdded)}
+                        </div>
+                    ` : ''}
+                </article>`;
+            }).join('');
+        }
+
+        /* نسخ رقم الجوال بضغطة واحدة باستخدام execCommand لضمان التوافق */
+        function copyPhone(event, phone) {
+            event.stopPropagation();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = phone;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رقم الجوال');
+            } catch (e) {
+                showToast('تعذر النسخ');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /* ============================================================
+           إضافة / تعديل / حذف عميل
+           ============================================================ */
+        function openAddModal() {
+            document.getElementById('customer-form').reset();
+            document.getElementById('edit-id').value = '';
+            document.getElementById('modal-title').textContent = 'تسجيل عميل جديد';
+            document.getElementById('duplicate-box').classList.add('hidden');
+            document.getElementById('delete-record-btn').classList.add('hidden');
+            document.getElementById('form-modal').classList.remove('hidden');
+        }
+
+        function openEditModal(id) {
+            const c = customers.find(item => item.id === id);
+            if (!c) return;
+            document.getElementById('edit-id').value = c.id;
+            document.getElementById('modal-title').textContent = 'تعديل بيانات العميل';
+            document.getElementById('f-phone').value = c.phone || '';
+            document.getElementById('f-car').value = c.car || '';
+            document.getElementById('f-size').value = c.tireSize || '';
+            document.getElementById('f-vip').checked = Boolean(c.isVip);
+            document.getElementById('f-name').value = c.name || '';
+            document.getElementById('f-brand').value = c.brand || '';
+            document.getElementById('f-notes').value = c.notes || '';
+            document.getElementById('duplicate-box').classList.add('hidden');
+            document.getElementById('delete-record-btn').classList.remove('hidden');
+            document.getElementById('form-modal').classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            document.getElementById('form-modal').classList.add('hidden');
+        }
+
+        function normalizePhone(val) {
+            return String(val || '').replace(/\D/g, '');
+        }
+
+        function checkDuplicatePhone() {
+            const editId = document.getElementById('edit-id').value;
+            const norm = normalizePhone(document.getElementById('f-phone').value);
+            const dupBox = document.getElementById('duplicate-box');
+
+            if (norm.length < 8) {
+                dupBox.classList.add('hidden');
+                return null;
+            }
+
+            const existing = customers.find(c => normalizePhone(c.phone) === norm && c.id !== editId);
+            if (existing) {
+                dupBox.classList.remove('hidden');
+                document.getElementById('open-dup-btn').onclick = () => openEditModal(existing.id);
+                return existing;
+            } else {
+                dupBox.classList.add('hidden');
+                return null;
+            }
+        }
+
+        function handleSaveCustomer(event) {
+            event.preventDefault();
+            if (checkDuplicatePhone()) {
+                showToast('هذا الرقم مسجل مسبقاً، افتح السجل لتعديله');
+                return;
+            }
+
+            const editId = document.getElementById('edit-id').value;
+            const record = {
+                phone: document.getElementById('f-phone').value.trim(),
+                car: document.getElementById('f-car').value.trim(),
+                tireSize: document.getElementById('f-size').value.trim().toUpperCase(),
+                isVip: document.getElementById('f-vip').checked,
+                name: document.getElementById('f-name').value.trim(),
+                brand: document.getElementById('f-brand').value.trim(),
+                notes: document.getElementById('f-notes').value.trim()
+            };
+
+            if (editId) {
+                const idx = customers.findIndex(c => c.id === editId);
+                if (idx !== -1) {
+                    customers[idx] = { ...customers[idx], ...record };
+                }
+                showToast('تم تحديث بيانات العميل');
+            } else {
+                customers.unshift({
+                    id: 'c_' + Date.now(),
+                    ...record,
+                    dateAdded: new Date().toISOString().split('T')[0]
+                });
+                showToast('تم حفظ العميل بنجاح');
+            }
+
+            persistData();
+            closeFormModal();
+            renderList();
+        }
+
+        function askDeleteCustomer() {
+            const editId = document.getElementById('edit-id').value;
+            if (!editId) return;
+            openConfirm(
+                'حذف السجل',
+                'هل أنت متأكد من حذف بيانات هذا العميل نهائياً؟',
+                [
+                    {
+                        text: 'نعم، احذف',
+                        cls: 'flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold',
+                        action: () => {
+                            customers = customers.filter(c => c.id !== editId);
+                            persistData();
+                            closeFormModal();
+                            renderList();
+                            showToast('تم حذف العميل');
+                        }
+                    },
+                    {
+                        text: 'إلغاء',
+                        cls: 'flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold',
+                        action: () => {}
+                    }
+                ]
+            );
+        }
+
+        /* ============================================================
+           النسخ الاحتياطي والاسترجاع (Google Drive / iPhone Files)
+           ============================================================ */
+        function openBackupModal() {
+            document.getElementById('backup-modal').classList.remove('hidden');
+        }
+
+        function closeBackupModal() {
+            document.getElementById('backup-modal').classList.add('hidden');
+        }
+
+        async function exportBackup() {
+            const today = new Date().toISOString().split('T')[0];
+            const filename = `alaqeel-customers-${today}.json`;
+            const jsonStr = JSON.stringify({
+                shop: 'العقيل للكفرات',
+                exportedAt: new Date().toISOString(),
+                customers: customers
+            }, null, 2);
+
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const file = new File([blob], filename, { type: 'application/json' });
+
+            // مشاركة مباشرة عبر قائمة iOS (لاختيار Google Drive أو الملفات)
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        title: 'نسخة احتياطية - العقيل للكفرات',
+                        files: [file]
+                    });
+                    closeBackupModal();
+                    showToast('تم تجهيز النسخة الاحتياطية');
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            // بديل التنزيل المباشر
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            closeBackupModal();
+            showToast('تم تنزيل النسخة الاحتياطية');
+        }
+
+        function handleRestoreFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const imported = Array.isArray(parsed) ? parsed : parsed.customers;
+                    if (!Array.isArray(imported)) throw new Error('Invalid JSON');
+
+                    closeBackupModal();
+                    openConfirm(
+                        'استرجاع نسخة محفوظة',
+                        `الملف يحتوي على ${imported.length} عميل. هل تفضل دمجهم مع المسجلين حالياً أم استبدال القائمة بالكامل؟`,
+                        [
+                            {
+                                text: 'دمج مع الحاليين',
+                                cls: 'flex-1 py-2.5 rounded-xl bg-charcoal text-white text-xs font-extrabold',
+                                action: () => {
+                                    const existingPhones = new Set(customers.map(c => normalizePhone(c.phone)));
+                                    let added = 0;
+                                    imported.forEach(item => {
+                                        if (item.phone && !existingPhones.has(normalizePhone(item.phone))) {
+                                            customers.push(item);
+                                            added++;
+                                        }
+                                    });
+                                    persistData();
+                                    renderList();
+                                    showToast(`تم دمج ${added} عميل جديد`);
+                                }
+                            },
+                            {
+                                text: 'استبدال الكل',
+                                cls: 'flex-1 py-2.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold',
+                                action: () => {
+                                    customers = imported;
+                                    persistData();
+                                    renderList();
+                                    showToast(`تم استرجاع ${imported.length} عميل`);
+                                }
+                            }
+                        ]
+                    );
+                } catch (err) {
+                    showToast('الملف غير صالح، اختر ملف نسخة احتياطية صحيح');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        /* ============================================================
+           نوافذ التأكيد والإشعارات
+           ============================================================ */
+        function openConfirm(title, message, buttons) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = message;
+            const container = document.getElementById('confirm-btns');
+            container.innerHTML = '';
+            buttons.forEach(b => {
+                const btn = document.createElement('button');
+                btn.textContent = b.text;
+                btn.className = b.cls;
+                btn.onclick = () => {
+                    document.getElementById('confirm-modal').classList.add('hidden');
+                    b.action();
+                };
+                container.appendChild(btn);
+            });
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2400);
+        }
+
+        /* التشغيل الأولي */
+        window.onload = function () {
+            generateAppIcon();
+            loadData();
+            updateFilterButtons();
+            renderList();
+        };
+    </script>
+</body>
+</html>
