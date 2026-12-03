@@ -11,14 +11,14 @@
     <meta name="apple-mobile-web-app-title" content="العقيل للكفرات">
     <meta name="theme-color" content="#0f172a">
 
-    <!-- أيقونة التطبيق SVG مباشرة لشعار كفر العقيل بدون الحاجة لملفات خارجية -->
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%23f59e0b' stroke-width='15' stroke-dasharray='16 8'/%3E%3Ccircle cx='90' cy='90' r='41' fill='none' stroke='%23ffffff' stroke-width='4' opacity='0.9'/%3E%3Ccircle cx='90' cy='90' r='26' fill='%231e293b'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='36' font-weight='800'%3E%D8%B9%3C/text%3E%3C/svg%3E">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%23f59e0b' stroke-width='15' stroke-dasharray='16 8'/%3E%3Ccircle cx='90' cy='90' r='41' fill='none' stroke='%23ffffff' stroke-width='4' opacity='0.9'/%3E%3Ccircle cx='90' cy='90' r='26' fill='%231e293b'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='36' font-weight='800'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+    <!-- أيقونة التطبيق SVG مدمجة بشعار كفر واسم العقيل -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Ccircle cx='90' cy='76' r='44' fill='none' stroke='%23f59e0b' stroke-width='12' stroke-dasharray='13 6'/%3E%3Ccircle cx='90' cy='76' r='30' fill='none' stroke='%23ffffff' stroke-width='3.5' opacity='0.9'/%3E%3Ccircle cx='90' cy='76' r='16' fill='%231e293b'/%3E%3Ctext x='90' y='152' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='800'%3E%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D9%84%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Ccircle cx='90' cy='76' r='44' fill='none' stroke='%23f59e0b' stroke-width='12' stroke-dasharray='13 6'/%3E%3Ccircle cx='90' cy='76' r='30' fill='none' stroke='%23ffffff' stroke-width='3.5' opacity='0.9'/%3E%3Ccircle cx='90' cy='76' r='16' fill='%231e293b'/%3E%3Ctext x='90' y='152' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='800'%3E%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D9%84%3C/text%3E%3C/svg%3E">
 
-    <!-- خط Cairo من Google Fonts مع خطوط احتياطية سريعة للنظام -->
+    <!-- خط Tajawal العربي مع خطوط النظام الاحتياطية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,11 +27,11 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Cairo"', '"Tajawal"', '-apple-system', 'BlinkMacSystemFont', '"SF Arabic"', '"Segoe UI"', 'sans-serif'],
+                        sans: ['"Tajawal"', '-apple-system', 'BlinkMacSystemFont', '"SF Arabic"', '"Segoe UI"', 'sans-serif'],
                     },
                     colors: {
                         navy: '#0f172a',
-                        pageBg: '#f8fafc',
+                        pageBg: '#f1f5f9',
                         cardBorder: '#e2e8f0',
                         vipBg: '#fef9c3',
                         vipAmber: '#f59e0b',
@@ -44,19 +44,19 @@
 <body class="min-h-[100dvh] m-0 p-0 bg-pageBg text-navy font-sans antialiased overflow-y-auto selection:bg-amber-200 [-webkit-overflow-scrolling:touch] [-webkit-tap-highlight-color:transparent]">
 
     <!-- ============================================================
-         1. الشاشة الرئيسية (#mainView) - قائمة العملاء والبحث والفلترة
+         1. الشاشة الرئيسية (#mainView) - البحث، فرز السيارات، قائمة العملاء
          ============================================================ -->
-    <div id="mainView" class="mx-auto w-full max-w-[520px] min-h-[100dvh] flex flex-col">
+    <div id="mainView" class="mx-auto w-full max-w-[540px] min-h-[100dvh] flex flex-col">
 
         <!-- الترويسة العلوية الكحلية -->
         <header class="bg-navy text-white pt-[calc(1rem+env(safe-area-inset-top))] pb-4 px-4 shadow-sm">
             <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <h1 class="text-lg font-extrabold tracking-tight leading-snug truncate">سجل عملاء العقيل للكفرات</h1>
-                    <p id="total-count-label" class="text-xs text-slate-300 font-semibold mt-0.5">لا يوجد عملاء مسجلين</p>
+                    <p id="total-count-label" class="text-xs text-slate-300 font-bold mt-0.5">لا يوجد عملاء مسجلين</p>
                 </div>
                 <button type="button" onclick="openBackupView()" aria-label="نسخ احتياطي"
-                    class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-white text-xs font-bold border border-slate-700 transition">
+                    class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xs font-bold border border-slate-700 transition">
                     <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91 5.5 5.5 0 0 0-10.72-1.55A4 4 0 0 0 6.5 19Z" />
                     </svg>
@@ -65,13 +65,13 @@
             </div>
         </header>
 
-        <!-- شريط البحث والفلترة المثبت أعلى القائمة -->
+        <!-- شريط البحث والفلترة وفرز السيارات المثبت أعلى القائمة -->
         <div class="sticky top-0 z-20 bg-pageBg/95 backdrop-blur-md border-b border-cardBorder px-4 py-3 space-y-2.5">
             <!-- حقل البحث الفوري -->
             <div class="relative">
                 <input type="search" id="search-input" oninput="renderList()" autocomplete="off"
-                    placeholder="ابحث بالجوال، السيارة، المقاس، الاسم، الملاحظات..."
-                    class="w-full bg-white text-[16px] rounded-xl py-3 pr-10 pl-10 border border-cardBorder shadow-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy placeholder:text-slate-400">
+                    placeholder="ابحث بالجوال، المقاس، السيارة، اللوحة، السعر، الاسم..."
+                    class="w-full bg-white text-[16px] rounded-xl py-2.5 pr-10 pl-10 border border-cardBorder shadow-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy placeholder:text-slate-400">
                 <svg class="w-5 h-5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path stroke-linecap="round" d="m21 21-4.3-4.3"></path>
@@ -82,16 +82,40 @@
                 </button>
             </div>
 
-            <!-- فلتران جانبيان: الكل | عميل قوي ⭐ -->
+            <!-- فلتران سريعان: الكل | عميل قوي ⭐ -->
             <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="setFilter('all')" id="filter-all"
-                    class="py-2.5 rounded-xl text-sm font-bold transition text-center">
-                    الكل
+                    class="py-2 rounded-xl text-sm font-extrabold transition text-center">
+                    الكل (0)
                 </button>
                 <button type="button" onclick="setFilter('vip')" id="filter-vip"
-                    class="py-2.5 rounded-xl text-sm font-bold transition text-center">
-                    عميل قوي ⭐
+                    class="py-2 rounded-xl text-sm font-bold transition text-center">
+                    عميل قوي ⭐ (0)
                 </button>
+            </div>
+
+            <!-- شريط فرز حسب السيارة (الشركة + الموديل) -->
+            <div class="bg-white rounded-xl p-2 border border-cardBorder shadow-sm space-y-2">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="filter-car-make" onchange="onFilterMakeChange()" aria-label="فرز حسب شركة السيارة"
+                        class="w-full bg-pageBg text-[16px] font-bold text-navy rounded-lg px-2.5 py-2 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy truncate">
+                        <option value="">كل الشركات</option>
+                    </select>
+                    <select id="filter-car-model" onchange="renderList()" disabled aria-label="فرز حسب موديل السيارة"
+                        class="w-full bg-pageBg text-[16px] font-bold text-navy rounded-lg px-2.5 py-2 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy disabled:opacity-50 disabled:cursor-not-allowed truncate">
+                        <option value="">كل السيارات</option>
+                    </select>
+                </div>
+
+                <!-- شريط نتائج الفلترة النشطة + زر مسح الفلتر -->
+                <div id="active-filter-bar" class="hidden items-center justify-between gap-2 pt-1 border-t border-slate-100 px-1">
+                    <span id="matching-count-text" class="text-xs font-bold text-slate-600">النتائج: 0</span>
+                    <button type="button" onclick="clearAllFilters()"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold active:scale-95 transition">
+                        <span>مسح الفلتر</span>
+                        <span>✕</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -100,7 +124,7 @@
             <div id="customers-list" class="space-y-3"></div>
 
             <!-- الحالة الفارغة -->
-            <div id="empty-state" class="hidden text-center py-16 px-6">
+            <div id="empty-state" class="hidden text-center py-14 px-6">
                 <div class="w-16 h-16 mx-auto rounded-2xl bg-white border border-cardBorder flex items-center justify-center text-slate-400 shadow-sm mb-3">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
@@ -109,13 +133,13 @@
                     </svg>
                 </div>
                 <h2 id="empty-title" class="text-base font-extrabold text-navy">لا يوجد عملاء مسجلين بعد</h2>
-                <p id="empty-desc" class="text-sm text-slate-500 mt-1.5 leading-relaxed">اضغط على زر تسجيل عميل جديد بالأسفل لإضافة أول عميل.</p>
+                <p id="empty-desc" class="text-sm text-slate-500 mt-1.5 leading-relaxed">اضغط على زر «تسجيل عميل جديد» بالأسفل لإضافة أول عميل.</p>
             </div>
         </main>
 
         <!-- شريط زر الإضافة الثابت أسفل الشاشة الرئيسية -->
         <div class="fixed bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur-md border-t border-cardBorder pt-3 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-            <div class="mx-auto max-w-[520px]">
+            <div class="mx-auto max-w-[540px]">
                 <button type="button" onclick="openAddView()"
                     class="w-full py-3.5 rounded-2xl bg-navy hover:bg-slate-800 active:scale-[0.98] text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2 transition">
                     <span class="text-xl leading-none">+</span>
@@ -128,7 +152,7 @@
     <!-- ============================================================
          2. صفحة إضافة / تعديل عميل (#formView) - صفحة كاملة بتمرير iOS طبيعي
          ============================================================ -->
-    <div id="formView" class="hidden mx-auto w-full max-w-[520px] min-h-[100dvh] bg-pageBg">
+    <div id="formView" class="hidden mx-auto w-full max-w-[540px] min-h-[100dvh] bg-pageBg">
 
         <!-- ترويسة علوية مثبتة لصفحة النموذج -->
         <header class="sticky top-0 z-20 bg-white border-b border-cardBorder pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3.5 px-4 shadow-sm">
@@ -141,13 +165,19 @@
             </div>
         </header>
 
-        <!-- نموذج البيانات بمساحة سفلية سخية فوق الكيبورد والشريط الثابت -->
-        <form id="customer-form" onsubmit="handleSaveCustomer(event)" novalidate class="px-4 pt-4 pb-[calc(150px+env(safe-area-inset-bottom))] space-y-4">
+        <!-- نموذج البيانات بمساحة سفلية سخية (150px+) فوق الكيبورد والشريط الثابت -->
+        <form id="customer-form" onsubmit="handleSaveCustomer(event)" novalidate class="px-4 pt-4 pb-[calc(155px+env(safe-area-inset-bottom))] space-y-4">
             <input type="hidden" id="edit-id">
 
-            <!-- القسم الأول: الحقول الإلزامية -->
+            <!-- عنوان القسم الإلزامي -->
+            <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-extrabold text-navy">البيانات الإلزامية</span>
+                <span class="text-xs font-bold text-rose-600">* مطلوب للحفظ</span>
+            </div>
+
+            <!-- القسم الأول: الحقول الإلزامية الثلاثة فقط (الجوال، المقاس، السعر) -->
             <section class="bg-white rounded-2xl p-4 border border-cardBorder shadow-sm space-y-4">
-                <!-- 1. رقم الجوال -->
+                <!-- 1. رقم الجوال * -->
                 <div>
                     <label for="f-phone" class="block text-sm font-extrabold text-navy mb-1.5">
                         رقم الجوال <span class="text-rose-600">*</span>
@@ -157,97 +187,107 @@
                         placeholder="05XXXXXXXX"
                         class="w-full text-right text-[16px] bg-pageBg rounded-xl px-4 py-3 font-bold border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
 
-                    <!-- تنبيه فوري عند تكرار رقم الجوال (مع خيار الفتح أو الاستمرار بالحفظ) -->
+                    <!-- تنبيه فوري عند تكرار رقم الجوال -->
                     <div id="duplicate-box" class="hidden mt-2.5 p-3 rounded-xl bg-vipBg border border-amber-300 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="text-xs font-bold text-amber-950 leading-relaxed">
-                                <span>⚠️ هذا الرقم مسجل مسبقاً: </span>
-                                <span id="dup-info" class="underline decoration-amber-400"></span>
-                            </div>
+                        <div class="text-xs font-bold text-amber-950 leading-relaxed">
+                            <span>⚠️ هذا الرقم مسجل مسبقاً: </span>
+                            <span id="dup-info" class="underline decoration-amber-400"></span>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center flex-wrap gap-2">
                             <button type="button" id="open-dup-btn"
                                 class="px-3 py-1.5 rounded-lg bg-vipAmber hover:bg-amber-600 active:scale-95 text-white text-xs font-extrabold transition">
-                                فتح سجل العميل
+                                فتح وتعديل سجل العميل
                             </button>
-                            <span class="text-[11px] font-semibold text-amber-900">أو يمكنك إكمال الحفظ كسجل إضافي</span>
+                            <span class="text-[11px] font-semibold text-amber-900">أو أكمل الحفظ كسجل جديد</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 2. السيارة / الموتر -->
-                <div>
-                    <label for="f-car" class="block text-sm font-extrabold text-navy mb-1.5">
-                        السيارة / الموتر <span class="text-rose-600">*</span>
-                    </label>
-                    <input type="text" id="f-car" required autocomplete="off"
-                        placeholder="مثال: كامري 2023، لاندكروزر 2022"
-                        class="w-full text-[16px] bg-pageBg rounded-xl px-4 py-3 font-semibold border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
-                </div>
-
-                <!-- 3. مقاس الكفرات بتصميم 3 خانات بينها سلاشين (/) -->
+                <!-- 2. مقاس الكفر * (ثلاث خانات بينها سلاشين /) -->
                 <div>
                     <label class="block text-sm font-extrabold text-navy mb-2">
-                        مقاس الكفرات <span class="text-rose-600">*</span>
+                        مقاس الكفر <span class="text-rose-600">*</span>
                     </label>
 
-                    <!-- الخانات الثلاث باتجاه LTR مع سلاشين بارزين بينها -->
+                    <!-- الخانات الثلاث باتجاه LTR مع سلاشين بارزين -->
                     <div dir="ltr" class="flex items-start justify-between gap-2">
-                        <!-- خانة العرض -->
                         <div class="flex-1 min-w-0">
                             <input type="text" id="f-size-w" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"
                                 oninput="onSizeBoxInput(this, 3, 'f-size-h')"
                                 onkeydown="onSizeBoxKeydown(event, this, null)"
-                                placeholder="215" aria-label="عرض الكفر"
+                                placeholder="215" aria-label="العرض"
                                 class="w-full text-center text-[18px] font-extrabold bg-pageBg rounded-xl py-3 px-2 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
                             <span class="block text-center text-[11px] font-bold text-slate-500 mt-1">العرض</span>
                         </div>
 
-                        <!-- السلاش الأول -->
                         <div class="pt-2.5 text-2xl font-black text-navy/70 select-none" aria-hidden="true">/</div>
 
-                        <!-- خانة الطول -->
                         <div class="flex-1 min-w-0">
                             <input type="text" id="f-size-h" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"
                                 oninput="onSizeBoxInput(this, 2, 'f-size-r')"
                                 onkeydown="onSizeBoxKeydown(event, this, 'f-size-w')"
-                                placeholder="55" aria-label="طول أو ارتفاع الكفر"
+                                placeholder="55" aria-label="الطول"
                                 class="w-full text-center text-[18px] font-extrabold bg-pageBg rounded-xl py-3 px-2 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
                             <span class="block text-center text-[11px] font-bold text-slate-500 mt-1">الطول</span>
                         </div>
 
-                        <!-- السلاش الثاني -->
                         <div class="pt-2.5 text-2xl font-black text-navy/70 select-none" aria-hidden="true">/</div>
 
-                        <!-- خانة مقاس الجنط -->
                         <div class="flex-1 min-w-0">
                             <input type="text" id="f-size-r" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"
                                 oninput="onSizeBoxInput(this, 2, null)"
                                 onkeydown="onSizeBoxKeydown(event, this, 'f-size-h')"
-                                placeholder="17" aria-label="مقاس الجنط"
+                                placeholder="17" aria-label="الجنط"
                                 class="w-full text-center text-[18px] font-extrabold bg-pageBg rounded-xl py-3 px-2 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
                             <span class="block text-center text-[11px] font-bold text-slate-500 mt-1">الجنط</span>
                         </div>
                     </div>
 
-                    <!-- أزرار اختيار سريع للمقاسات الشائعة بصيغة السلاشين -->
+                    <!-- أزرار اختيار سريع لأشهر المقاسات السعودية -->
                     <div class="mt-3 flex flex-wrap gap-1.5" dir="ltr">
                         <button type="button" onclick="pickTireSize('215','55','17')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">215/55/17</button>
-                        <button type="button" onclick="pickTireSize('225','45','18')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">225/45/18</button>
+                        <button type="button" onclick="pickTireSize('235','55','18')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">235/55/18</button>
                         <button type="button" onclick="pickTireSize('265','65','17')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">265/65/17</button>
-                        <button type="button" onclick="pickTireSize('275','70','16')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">275/70/16</button>
-                        <button type="button" onclick="pickTireSize('285','60','18')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">285/60/18</button>
+                        <button type="button" onclick="pickTireSize('275','65','17')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">275/65/17</button>
+                        <button type="button" onclick="pickTireSize('285','65','17')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">285/65/17</button>
+                        <button type="button" onclick="pickTireSize('245','45','18')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">245/45/18</button>
+                        <button type="button" onclick="pickTireSize('205','55','16')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">205/55/16</button>
+                        <button type="button" onclick="pickTireSize('265','70','17')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">265/70/17</button>
                         <button type="button" onclick="pickTireSize('195','65','15')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">195/65/15</button>
+                        <button type="button" onclick="pickTireSize('275','60','18')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-navy active:text-white text-slate-700 text-xs font-bold border border-cardBorder transition">275/60/18</button>
+                    </div>
+                </div>
+
+                <!-- 3. السعر (ريال) * -->
+                <div>
+                    <label for="f-price" class="block text-sm font-extrabold text-navy mb-1.5">
+                        السعر (ريال) <span class="text-rose-600">*</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="f-price" required inputmode="decimal" dir="ltr" autocomplete="off"
+                            oninput="onPriceInput(this)"
+                            placeholder="مثال: 1200"
+                            class="w-full text-right text-[16px] bg-pageBg rounded-xl pr-4 pl-16 py-3 font-extrabold text-emerald-900 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 pointer-events-none">
+                            ريال
+                        </span>
                     </div>
                 </div>
             </section>
 
-            <!-- القسم الثاني: عداد عدد الكفرات وخانة المبلغ -->
+            <!-- فاصل البيانات الاختيارية -->
+            <div class="flex items-center gap-3 px-1 pt-1">
+                <div class="h-px flex-1 bg-slate-300"></div>
+                <span class="text-xs font-extrabold text-slate-500">بيانات إضافية (اختياري)</span>
+                <div class="h-px flex-1 bg-slate-300"></div>
+            </div>
+
+            <!-- القسم الثاني: البيانات الاختيارية -->
             <section class="bg-white rounded-2xl p-4 border border-cardBorder shadow-sm space-y-4">
-                <!-- 4. عداد عدد الكفرات -->
+                <!-- 4. عدد الكفرات (عداد) -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <label class="block text-sm font-extrabold text-navy">عدد الكفرات</label>
+                        <label class="block text-sm font-bold text-slate-700">عدد الكفرات</label>
                         <span id="f-count-unit" class="text-xs font-bold text-slate-500">4 كفرات</span>
                     </div>
                     <div class="flex items-center justify-between gap-3 bg-pageBg p-2 rounded-2xl border border-cardBorder">
@@ -265,31 +305,54 @@
                     </div>
                 </div>
 
-                <!-- 5. المبلغ (ريال) -->
-                <div>
-                    <label for="f-amount" class="block text-sm font-extrabold text-navy mb-1.5">المبلغ (ريال)</label>
-                    <div class="relative">
-                        <input type="text" id="f-amount" inputmode="decimal" dir="ltr" autocomplete="off"
-                            oninput="onAmountInput(this)"
-                            placeholder="مثال: 1200"
-                            class="w-full text-right text-[16px] bg-pageBg rounded-xl pr-4 pl-16 py-3 font-bold border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
-                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-500 bg-white px-2 py-1 rounded-lg border border-cardBorder pointer-events-none">
-                            ريال
-                        </span>
+                <!-- 5. نوع السيارة (شركات وموديلات السعودية فقط مرتبة حسب الشهرة) -->
+                <div class="space-y-3 pt-1 border-t border-slate-100">
+                    <div>
+                        <label for="f-car-make" class="block text-sm font-bold text-slate-700 mb-1.5">شركة السيارة</label>
+                        <select id="f-car-make" onchange="onFormMakeChange()"
+                            class="w-full text-[16px] bg-pageBg rounded-xl px-3.5 py-3 font-bold text-navy border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
+                            <option value="">اختر الشركة (اختياري)</option>
+                        </select>
+                    </div>
+
+                    <!-- قائمة موديلات الشركة المختارة -->
+                    <div id="f-car-model-wrap" class="hidden">
+                        <label for="f-car-model" class="block text-sm font-bold text-slate-700 mb-1.5">السيارة / الموديل</label>
+                        <select id="f-car-model" onchange="onFormModelChange()"
+                            class="w-full text-[16px] bg-pageBg rounded-xl px-3.5 py-3 font-bold text-navy border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
+                            <option value="">اختر السيارة (اختياري)</option>
+                        </select>
+                    </div>
+
+                    <!-- حقل الكتابة اليدوية عند اختيار "أخرى" -->
+                    <div id="f-custom-car-wrap" class="hidden">
+                        <label for="f-custom-car" id="f-custom-car-label" class="block text-sm font-bold text-slate-700 mb-1.5">اكتب اسم الشركة والسيارة يدوياً</label>
+                        <input type="text" id="f-custom-car" autocomplete="off"
+                            placeholder="مثال: سيارة أخرى أو موديل خاص..."
+                            class="w-full text-[16px] bg-pageBg rounded-xl px-4 py-3 font-semibold border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
+                    </div>
+
+                    <!-- سنة الموديل + لوحة السيارة جنب بعض -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="f-car-year" class="block text-sm font-bold text-slate-700 mb-1.5">سنة الموديل</label>
+                            <input type="text" id="f-car-year" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="off"
+                                oninput="onYearInput(this)"
+                                placeholder="2024"
+                                class="w-full text-center text-[16px] bg-pageBg rounded-xl px-3 py-3 font-bold border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
+                        </div>
+
+                        <!-- 6. لوحة السيارة (اختيارية) -->
+                        <div>
+                            <label for="f-plate" class="block text-sm font-bold text-slate-700 mb-1.5">لوحة السيارة</label>
+                            <input type="text" id="f-plate" autocomplete="off"
+                                placeholder="مثال: أ ب ج 1234"
+                                class="w-full text-[16px] bg-pageBg rounded-xl px-3 py-3 font-bold border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
+                        </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- فاصل البيانات الاختيارية -->
-            <div class="flex items-center gap-3 px-1 pt-1">
-                <div class="h-px flex-1 bg-cardBorder"></div>
-                <span class="text-xs font-extrabold text-slate-500">بيانات إضافية (اختياري)</span>
-                <div class="h-px flex-1 bg-cardBorder"></div>
-            </div>
-
-            <!-- القسم الثالث: البيانات الإضافية الاختيارية -->
-            <section class="bg-white rounded-2xl p-4 border border-cardBorder shadow-sm space-y-4">
-                <!-- 6. مفتاح عميل قوي ومميز للمحل -->
+                <!-- 7. مفتاح عميل قوي ومميز للمحل -->
                 <label for="f-vip" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-vipBg border border-amber-300 cursor-pointer select-none">
                     <span class="text-sm font-extrabold text-amber-950">عميل قوي ومميز للمحل ⭐</span>
                     <div class="relative inline-flex items-center shrink-0">
@@ -298,7 +361,7 @@
                     </div>
                 </label>
 
-                <!-- 7. اسم العميل -->
+                <!-- 8. اسم العميل -->
                 <div>
                     <label for="f-name" class="block text-sm font-bold text-slate-700 mb-1.5">اسم العميل</label>
                     <input type="text" id="f-name" autocomplete="off"
@@ -306,15 +369,15 @@
                         class="w-full text-[16px] bg-pageBg rounded-xl px-4 py-3 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
                 </div>
 
-                <!-- 8. نوع / ماركة الكفرات -->
+                <!-- 9. نوع / ماركة الكفرات -->
                 <div>
                     <label for="f-brand" class="block text-sm font-bold text-slate-700 mb-1.5">نوع / ماركة الكفرات</label>
                     <input type="text" id="f-brand" autocomplete="off"
-                        placeholder="مثال: ميشلان، دنلوب، بريجستون"
+                        placeholder="مثال: ميشلان، دنلوب، بريجستون، هانكوك..."
                         class="w-full text-[16px] bg-pageBg rounded-xl px-4 py-3 border border-cardBorder focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy">
                 </div>
 
-                <!-- 9. ملاحظات -->
+                <!-- 10. ملاحظات -->
                 <div>
                     <label for="f-notes" class="block text-sm font-bold text-slate-700 mb-1.5">ملاحظات</label>
                     <textarea id="f-notes" rows="3"
@@ -332,7 +395,7 @@
 
         <!-- شريط زر الحفظ الثابت أسفل صفحة النموذج -->
         <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-cardBorder pt-3 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
-            <div class="mx-auto max-w-[520px]">
+            <div class="mx-auto max-w-[540px]">
                 <button type="submit" form="customer-form" id="save-submit-btn"
                     class="w-full py-3.5 rounded-2xl bg-navy hover:bg-slate-800 active:scale-[0.98] text-white font-extrabold text-base shadow-md transition">
                     حفظ العميل
@@ -344,7 +407,7 @@
     <!-- ============================================================
          3. صفحة النسخ الاحتياطي والاستعادة (#backupView) - صفحة كاملة
          ============================================================ -->
-    <div id="backupView" class="hidden mx-auto w-full max-w-[520px] min-h-[100dvh] bg-pageBg">
+    <div id="backupView" class="hidden mx-auto w-full max-w-[540px] min-h-[100dvh] bg-pageBg">
 
         <!-- ترويسة علوية مثبتة -->
         <header class="sticky top-0 z-20 bg-white border-b border-cardBorder pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3.5 px-4 shadow-sm">
@@ -373,7 +436,6 @@
 
             <!-- أزرار النسخ والاستعادة والإكسل -->
             <div class="bg-white rounded-2xl p-4 border border-cardBorder shadow-sm space-y-3">
-                <!-- 1. حفظ نسخة احتياطية JSON -->
                 <button type="button" onclick="exportJsonBackup()"
                     class="w-full py-3.5 px-4 rounded-xl bg-navy hover:bg-slate-800 active:scale-[0.98] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition">
                     <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -382,7 +444,6 @@
                     <span>حفظ نسخة احتياطية (قوقل درايف / الملفات)</span>
                 </button>
 
-                <!-- 2. استعادة نسخة احتياطية JSON -->
                 <label class="w-full py-3.5 px-4 rounded-xl bg-pageBg hover:bg-slate-200/70 active:scale-[0.98] text-navy border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer transition">
                     <svg class="w-5 h-5 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" />
@@ -391,7 +452,6 @@
                     <input type="file" id="restore-file-input" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden">
                 </label>
 
-                <!-- 3. تصدير جدول إكسل CSV -->
                 <button type="button" onclick="exportCsvBackup()"
                     class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition">
                     <svg class="w-5 h-5 text-emerald-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -405,7 +465,7 @@
             <div class="bg-white rounded-2xl p-4 border border-cardBorder shadow-sm space-y-2 text-sm text-slate-600 leading-relaxed">
                 <h3 class="font-extrabold text-navy text-sm">طريقة الحفظ السحابي المجاني</h3>
                 <p>
-                    بياناتك محفوظة تلقائياً في ذاكرة الجوال بدون إنترنت وبدون اشتراكات، وحتى لو تم تحديث الموقع مستقبلاً تبقى سجلاتك متعرفة ومحفوظة.
+                    بياناتك محفوظة تلقائياً في ذاكرة الجوال بدون إنترنت وبدون اشتراكات، ومع أي تحديث للموقع تبقى سجلاتك القديمة محفوظة ومتعرّفة تلقائياً.
                 </p>
                 <p>
                     للاحتفاظ بنسخة إضافية في <strong>قوقل درايف</strong> أو <strong>ملفات الآيفون</strong>، اضغط زر <strong>«حفظ نسخة احتياطية»</strong> فوق ثم اختر <strong>Google Drive</strong> أو <strong>حفظ في الملفات</strong> من قائمة المشاركة.
@@ -434,18 +494,95 @@
 
     <script>
         /* ============================================================
+           قاعدة بيانات شركات وموديلات السيارات المتوفرة في السعودية فقط
+           مرتبة من الأكثر انتشاراً ومبيعاً في السوق السعودي إلى الأقل
+           ============================================================ */
+        const SAUDI_CARS = [
+            { make: 'تويوتا', models: ['كامري', 'كورولا', 'يارس', 'هايلكس', 'لاندكروزر', 'برادو', 'فورتشنر', 'راف فور', 'إنوفا', 'ربع', 'شاص', 'أفالون', 'رايز', 'فيلوز', 'أفانزا', 'أوربان كروزر', 'كراون', 'هايس', 'إف جي كروزر', 'سيكويا', 'أوريون', 'تندرا'] },
+            { make: 'هيونداي', models: ['النترا', 'سوناتا', 'أكسنت', 'توسان', 'سنتافي', 'كريتا', 'كونا', 'أزيرا', 'باليسيد', 'فينيو', 'ستاريا', 'ستارجيزر', 'H1', 'i10'] },
+            { make: 'نيسان', models: ['صني', 'باترول', 'ألتيما', 'إكس تريل', 'كيكس', 'باثفايندر', 'نافارا', 'ماكسيما', 'سنترا', 'إكس تيرا', 'ددسن / بيك أب', 'أورفان', 'Z'] },
+            { make: 'فورد', models: ['تورس', 'تيريتوري', 'إكسبديشن', 'إكسبلورر', 'F-150', 'برونكو', 'موستنج', 'إيفرست', 'رينجر', 'إيدج', 'فيوجن', 'فكتوريا / ماركيز'] },
+            { make: 'كيا', models: ['سيراتو / K3', 'بيجاس', 'K5 / أوبتيما', 'سبورتاج', 'سيلتوس', 'سونيت', 'كرنفال', 'تيلورايد', 'سورينتو', 'K8', 'ريو', 'بيكانتو'] },
+            { make: 'شيفروليه', models: ['تاهو', 'سوبربان', 'سلفرادو', 'ماليبو', 'كابتيفا', 'جروف', 'ترافيرس', 'بليزر', 'كمارو', 'كابرس', 'إمبالا', 'أفيو', 'سبارك', 'كروز'] },
+            { make: 'جي إم سي', models: ['يوكن', 'سييرا', 'أكاديا', 'تيرين', 'كانيون'] },
+            { make: 'مازدا', models: ['مازدا 6', 'مازدا 3', 'CX-5', 'CX-9', 'CX-90', 'CX-60', 'CX-30', 'CX-3', 'BT-50'] },
+            { make: 'هوندا', models: ['أكورد', 'سيفيك', 'سيتي', 'CR-V', 'بايلوت', 'HR-V', 'ZR-V', 'أوديسي'] },
+            { make: 'ميتسوبيشي', models: ['باجيرو', 'L200', 'أتراج', 'مونتيرو سبورت', 'أوتلاندر', 'إكسباندر', 'إكليبس كروس', 'ASX', 'لانسر', 'سبيس ستار'] },
+            { make: 'إيسوزو', models: ['ديماكس D-Max', 'MU-X', 'دينا'] },
+            { make: 'شانجان', models: ['إيدو بلس', 'ألسفن', 'CS35 بلس', 'CS75 بلس', 'CS85', 'CS95', 'UNI-V', 'UNI-K', 'UNI-T', 'UNI-S', 'هنتر'] },
+            { make: 'إم جي', models: ['MG5', 'MG GT', 'MG ZS', 'MG HS', 'MG RX5', 'MG RX8', 'MG 7', 'MG 3', 'MG ONE', 'MG T60', 'MG Whale'] },
+            { make: 'جيلي', models: ['إمجراند', 'كولراي', 'ستار راي', 'مونجارو', 'توجيلا', 'أوكافانجو', 'بريفيس', 'أزكارا', 'GX3 برو'] },
+            { make: 'هافال', models: ['جوليان', 'H6', 'دارجو', 'H9'] },
+            { make: 'شيري', models: ['أريزو 5', 'أريزو 6 برو', 'أريزو 8', 'تيجو 2 برو', 'تيجو 4 برو', 'تيجو 7 برو', 'تيجو 8 برو ماكس'] },
+            { make: 'لكزس', models: ['ES', 'LX', 'RX', 'NX', 'GX', 'IS', 'LS', 'UX', 'GS', 'RC'] },
+            { make: 'سوزوكي', models: ['ديزاير', 'جيمني', 'سويفت', 'بالينو', 'إرتيجا', 'جراند فيتارا', 'فرونكس', 'سياز', 'فيتارا', 'سيليريو'] },
+            { make: 'جيتور', models: ['T2', 'داشينج', 'X70 بلس', 'X90 بلس', 'T1'] },
+            { make: 'تانك / جريت وول', models: ['تانك 300', 'تانك 500', 'باور', 'وينجل 7'] },
+            { make: 'دودج', models: ['تشارجر', 'تشالنجر', 'دورانجو', 'أتيتيود'] },
+            { make: 'جيب', models: ['رانجلر', 'جراند شيروكي', 'جلاديتور', 'كومباس'] },
+            { make: 'رام', models: ['رام 1500', 'رام 1200', 'رام TRX'] },
+            { make: 'مرسيدس بنز', models: ['S-Class', 'E-Class', 'C-Class', 'G-Class', 'GLE', 'GLC', 'GLS', 'A-Class', 'CLA'] },
+            { make: 'بي إم دبليو', models: ['الفئة السابعة', 'الفئة الخامسة', 'الفئة الثالثة', 'X5', 'X6', 'X7', 'X3', 'X1'] },
+            { make: 'جينيسيس', models: ['G80', 'G90', 'G70', 'GV80', 'GV70', 'GV60'] },
+            { make: 'إنفينيتي', models: ['QX80', 'QX60', 'QX55', 'QX50', 'Q50'] },
+            { make: 'كاديلاك', models: ['إسكاليد', 'CT5', 'CT4', 'XT5', 'XT6', 'XT4'] },
+            { make: 'لينكولن', models: ['نافيجيتور', 'أفياتور', 'نوتيلوس', 'كورسير'] },
+            { make: 'لاند روفر', models: ['رينج روفر', 'رينج روفر سبورت', 'ديفندر', 'فيلار', 'إيفوك', 'ديسكفري'] },
+            { make: 'بورش', models: ['كايين', 'ماكان', 'باناميرا', '911'] },
+            { make: 'أودي', models: ['Q8', 'Q7', 'Q5', 'Q3', 'A8', 'A6', 'A4', 'A3'] },
+            { make: 'فولكس واجن', models: ['تيرامونت', 'تيجوان', 'طوارق', 'جولف', 'باسات', 'تي روك'] },
+            { make: 'جي إيه سي', models: ['GS8', 'GS3 إمزوم', 'إمباو', 'إمكو', 'M8', 'GA6'] },
+            { make: 'هونشي', models: ['H9', 'H5', 'HS5', 'HS3', 'أوسادو', 'E-HS9'] },
+            { make: 'بايك', models: ['BJ40', 'BJ80', 'X7', 'X35', 'U5 بلس', 'D50'] },
+            { make: 'جاك', models: ['J7', 'JS4', 'JS3', 'JS6', 'T8'] },
+            { make: 'بيستون', models: ['T77', 'T99', 'B70', 'T33'] },
+            { make: 'بي واي دي', models: ['سونج بلس', 'سيل', 'أتو 3', 'هان', 'كين بلس', 'دولفين', 'شارك'] },
+            { make: 'إكسيد', models: ['VX', 'TXL', 'LX', 'RX'] },
+            { make: 'أومودا وجيكو', models: ['أومودا C5', 'جيكو J7', 'جيكو J8'] },
+            { make: 'ماكسوس', models: ['T60', 'T90', 'D90', 'D60', 'G50', 'V80'] },
+            { make: 'فوتون', models: ['تونلاند', 'فيو'] },
+            { make: 'لينك آند كو', models: ['01', '03', '05', '09'] },
+            { make: 'دونغ فنغ', models: ['A30 شاين', 'AX7 ماخ', 'شاين ماكس', 'هيوج'] },
+            { make: 'لوسيد', models: ['Air', 'Gravity'] },
+            { make: 'تسلا', models: ['Model 3', 'Model Y', 'Model S', 'Model X'] },
+            { make: 'سوبارو', models: ['فورستر', 'كروستريك', 'أوتباك', 'WRX', 'BRZ'] },
+            { make: 'رينو', models: ['داستر', 'كوليوس', 'ميجان', 'تاليسمان', 'سيمبول'] },
+            { make: 'بيجو', models: ['3008', '5008', '2008', '508', '301', 'لاندتريك'] },
+            { make: 'كرايسلر', models: ['300C', 'باسيفيكا'] },
+            { make: 'فولفو', models: ['XC90', 'XC60', 'XC40', 'S90'] },
+            { make: 'ميني', models: ['كوبر', 'كنتري مان', 'كلوب مان'] },
+            { make: 'جاكوار', models: ['F-Pace', 'E-Pace', 'XF'] },
+            { make: 'سكودا', models: ['أوكتافيا', 'كودياك', 'سوبيرب', 'كاروك'] },
+            { make: 'فيات', models: ['500', '500X', 'دوكاتو'] },
+            { make: 'ألفا روميو', models: ['جوليا', 'ستيلفيو', 'تونالي'] },
+            { make: 'مازيراتي', models: ['جريكالي', 'ليفانتي', 'جيبلي', 'كواتروبورتي'] },
+            { make: 'روكس', models: ['ROX 01'] },
+            { make: 'زيكر', models: ['001', 'X'] },
+            { make: 'سيارات فارهة', models: ['بنتلي', 'رولز رويس', 'فيراري', 'لامبورغيني', 'أستون مارتن', 'ماكلارين'] }
+        ];
+
+        const OTHER_VAL = '__other__';
+
+        /* ============================================================
            ثوابت التخزين المحلي ومتغيرات الحالة
            ============================================================ */
         const PRIMARY_STORAGE_KEY = 'alaqeel_tires_customers_v1';
-        const MIGRATED_KEYS_TRACKER = 'alaqeel_migrated_keys_v1';
+        const MIGRATED_KEYS_TRACKER = 'alaqeel_migrated_keys_v2';
+        const KNOWN_LEGACY_KEYS = [
+            'alaqeel_customers',
+            'al3agel_customers',
+            'alaqeel_tires_data',
+            'tire_customers',
+            'customers'
+        ];
 
         let customers = [];
         let activeFilter = 'all';
-        let formTireCount = 4; // عدد الكفرات الحالي داخل النموذج (قد يكون null عند تعديل سجل قديم غير محدد)
+        let formTireCount = 4;
         let toastTimer = null;
 
         /* ============================================================
-           دوال مساعدة لتوحيد الأرقام والمقاسات والصيغ العربية
+           دوال مساعدة لتوحيد الأرقام والمقاسات والسيارات
            ============================================================ */
 
         /** تحويل الأرقام العربية والهندية إلى أرقام إنجليزية (0-9) */
@@ -460,12 +597,12 @@
             return String(val ?? '').replace(/[٠-٩۰-۹٫]/g, ch => map[ch] || ch);
         }
 
-        /** تنظيف رقم الجوال إلى أرقام صافية للمقارنة والبحث */
+        /** تنظيف رقم الجوال إلى أرقام صافية */
         function normalizePhone(val) {
             return normalizeDigits(val).replace(/\D/g, '');
         }
 
-        /** تنسيق عرض رقم الجوال السعودي بشكل مقروء */
+        /** تنسيق عرض رقم الجوال السعودي */
         function formatPhoneDisplay(phone) {
             const clean = normalizeDigits(phone).replace(/\s+/g, '');
             if (clean.length === 10 && clean.startsWith('05')) {
@@ -474,10 +611,7 @@
             return clean;
         }
 
-        /**
-         * توحيد مقاس الكفر إلى صيغة السلاشين (مثال: 215/55 R17 -> 215/55/17)
-         * مع الحفاظ الآمن على أي صيغة مخصصة غير قياسية
-         */
+        /** توحيد مقاس الكفر إلى صيغة السلاشين (مثال: 215/55 R17 -> 215/55/17) */
         function normalizeTireSize(raw) {
             const str = normalizeDigits(raw).trim();
             if (!str) return '';
@@ -488,7 +622,7 @@
             return str;
         }
 
-        /** تفكيك نص مقاس الكفر إلى خانات (العرض، الطول، الجنط) للتعديل */
+        /** تفكيك نص مقاس الكفر إلى خانات (العرض، الطول، الجنط) */
         function parseTireSizeParts(raw) {
             const normalized = normalizeTireSize(raw);
             const strict = normalized.match(/^(\d{2,3})\/(\d{2,3})\/(\d{2,3})$/);
@@ -496,14 +630,10 @@
                 return { w: strict[1], h: strict[2], r: strict[3] };
             }
             const nums = normalized.match(/\d+/g) || [];
-            return {
-                w: nums[0] || '',
-                h: nums[1] || '',
-                r: nums[2] || ''
-            };
+            return { w: nums[0] || '', h: nums[1] || '', r: nums[2] || '' };
         }
 
-        /** نص موحّد لمقاس الكفر لأغراض البحث (يطابق 215/55/17 و 215/55 R17 و 2155517) */
+        /** نص موحّد لمقاس الكفر للبحث المرن */
         function tireSizeSearchTokens(size) {
             const norm = normalizeTireSize(size);
             const compact = norm.replace(/[\s\/\-rR]/g, '');
@@ -521,15 +651,15 @@
             return `${n} كفر`;
         }
 
-        /** تنسيق المبلغ بالريال */
-        function formatAmountArabic(amount) {
-            if (amount === null || amount === undefined || amount === '') return '';
-            const n = Number(amount);
+        /** تنسيق السعر بالريال */
+        function formatPriceArabic(price) {
+            if (price === null || price === undefined || price === '') return '';
+            const n = Number(price);
             if (!Number.isFinite(n)) return '';
             return `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })} ريال`;
         }
 
-        /** تنسيق عداد العملاء الإجمالي بالترويسة */
+        /** تنسيق عداد العملاء الإجمالي */
         function formatTotalCustomersArabic(count) {
             if (count === 0) return 'لا يوجد عملاء مسجلين';
             if (count === 1) return 'مسجل عميل واحد';
@@ -548,41 +678,128 @@
                 .replace(/'/g, '&#39;');
         }
 
+        /** توحيد نص عربي للمطابقة الذكية لأسماء السيارات القديمة */
+        function normalizeArabicText(text) {
+            return normalizeDigits(text)
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        /** مطابقة نص سيارة قديم (مثل "كامري 2023") مع قاعدة بيانات السيارات السعودية */
+        function matchLegacyCarString(rawCar) {
+            const str = String(rawCar || '').trim();
+            if (!str) return { carMake: '', carModel: '', carYear: '', customCar: '' };
+
+            let carYear = '';
+            const yearMatch = normalizeDigits(str).match(/\b(19\d{2}|20\d{2})\b/);
+            if (yearMatch) carYear = yearMatch[1];
+
+            const normStr = normalizeArabicText(str);
+
+            // 1. البحث عن تطابق اسم الموديل أولاً (لأنه أدق مثل "كامري" -> تويوتا)
+            for (const brandObj of SAUDI_CARS) {
+                for (const model of brandObj.models) {
+                    const modelParts = model.split('/').map(p => normalizeArabicText(p)).filter(p => p.length >= 2);
+                    for (const part of modelParts) {
+                        if (normStr.includes(part)) {
+                            return { carMake: brandObj.make, carModel: model, carYear, customCar: '' };
+                        }
+                    }
+                }
+            }
+
+            // 2. البحث عن تطابق اسم الشركة فقط
+            for (const brandObj of SAUDI_CARS) {
+                const normMake = normalizeArabicText(brandObj.make);
+                if (normStr.includes(normMake)) {
+                    const remainder = str.replace(new RegExp(brandObj.make, 'i'), '').replace(carYear, '').trim();
+                    return {
+                        carMake: brandObj.make,
+                        carModel: remainder ? OTHER_VAL : '',
+                        carYear,
+                        customCar: remainder
+                    };
+                }
+            }
+
+            // 3. الحفاظ الآمن على النص كما هو تحت "أخرى"
+            const cleanCustom = str.replace(carYear, '').trim() || str;
+            return { carMake: OTHER_VAL, carModel: '', carYear, customCar: cleanCustom };
+        }
+
+        /** تكوين نص عرض السيارة الموحد على بطاقة العميل */
+        function getCustomerCarDisplay(c) {
+            const parts = [];
+            if (c.carMake && c.carMake !== OTHER_VAL) {
+                parts.push(c.carMake);
+                if (c.carModel && c.carModel !== OTHER_VAL) {
+                    parts.push(c.carModel);
+                } else if (c.customCar) {
+                    parts.push(c.customCar);
+                }
+            } else if (c.customCar) {
+                parts.push(c.customCar);
+            } else if (c.car) {
+                parts.push(c.car);
+            }
+
+            if (c.carYear) {
+                parts.push(c.carYear);
+            }
+            return parts.join(' ').trim();
+        }
+
         /* ============================================================
            توحيد السجلات والترحيل التلقائي الآمن من النسخ السابقة
            ============================================================ */
 
-        /** تحويل أي سجل عميل (حالي أو قديم) إلى بنية نظيفة وموحدة بدون اختراع بيانات ناقصة */
         function normalizeCustomerRecord(item, fallbackIndex = 0) {
             if (!item || typeof item !== 'object') return null;
 
             const phone = normalizeDigits(item.phone ?? item.mobile ?? '').trim();
-            const car = String(item.car ?? item.vehicle ?? '').trim();
             const rawSize = item.tireSize ?? item.size ?? item.tire_size ?? '';
             const tireSize = normalizeTireSize(rawSize);
+            const parts = parseTireSizeParts(tireSize);
 
-            if (!phone && !car && !tireSize) return null;
+            // معالجة السعر (يدعم الحقل الجديد price والقديم amount)
+            const rawPrice = item.price ?? item.amount;
+            let price = null;
+            if (rawPrice !== null && rawPrice !== undefined && String(rawPrice).trim() !== '') {
+                const cleaned = normalizeDigits(rawPrice).replace(/[^0-9.]/g, '');
+                const parsed = parseFloat(cleaned);
+                if (Number.isFinite(parsed) && parsed >= 0) price = parsed;
+            }
 
-            // عدد الكفرات: يبقى null للسجلات القديمة التي لا تحتوي عليه
+            // معالجة عدد الكفرات (افتراضي 4 عند عدم وجوده)
             const rawCount = item.tireCount ?? item.count ?? item.qty;
-            let tireCount = null;
+            let tireCount = 4;
             if (rawCount !== null && rawCount !== undefined && rawCount !== '') {
                 const parsedCount = parseInt(normalizeDigits(rawCount), 10);
-                if (Number.isFinite(parsedCount) && parsedCount >= 1 && parsedCount <= 99) {
+                if (Number.isFinite(parsedCount) && parsedCount >= 1 && parsedCount <= 20) {
                     tireCount = parsedCount;
                 }
             }
 
-            // المبلغ: يبقى null للسجلات القديمة التي لا تحتوي عليه
-            const rawAmount = item.amount ?? item.price;
-            let amount = null;
-            if (rawAmount !== null && rawAmount !== undefined && String(rawAmount).trim() !== '') {
-                const cleanedAmount = normalizeDigits(rawAmount).replace(/[^0-9.]/g, '');
-                const parsedAmount = parseFloat(cleanedAmount);
-                if (Number.isFinite(parsedAmount) && parsedAmount >= 0) {
-                    amount = parsedAmount;
-                }
+            // معالجة بيانات السيارة (جديدة أو ترحيل ذكي من الحقل النصي القديم car)
+            let carMake = String(item.carMake ?? '').trim();
+            let carModel = String(item.carModel ?? '').trim();
+            let carYear = normalizeDigits(item.carYear ?? '').replace(/\D/g, '').slice(0, 4);
+            let customCar = String(item.customCar ?? '').trim();
+            const legacyCar = String(item.car ?? item.vehicle ?? '').trim();
+
+            if (!carMake && !customCar && legacyCar) {
+                const matched = matchLegacyCarString(legacyCar);
+                carMake = matched.carMake;
+                carModel = matched.carModel;
+                if (!carYear) carYear = matched.carYear;
+                customCar = matched.customCar;
             }
+
+            if (!phone && !tireSize && !legacyCar && !carMake && !customCar) return null;
 
             const rawDate = item.createdAt ?? item.dateAdded ?? item.date ?? '';
             const createdAt = rawDate
@@ -592,19 +809,25 @@
             return {
                 id: String(item.id || `c_${Date.now()}_${fallbackIndex}_${Math.random().toString(36).slice(2, 6)}`),
                 phone,
-                car,
                 tireSize,
+                tireWidth: parts.w,
+                tireAspect: parts.h,
+                tireRim: parts.r,
+                price,
                 tireCount,
-                amount,
+                carMake,
+                carModel,
+                carYear,
+                customCar,
+                plate: String(item.plate ?? '').trim(),
                 isVip: Boolean(item.isVip ?? item.vip ?? item.strong ?? false),
                 name: String(item.name ?? '').trim(),
-                brand: String(item.brand ?? item.tireBrand ?? '').trim(),
+                tireBrand: String(item.tireBrand ?? item.brand ?? '').trim(),
                 notes: String(item.notes ?? item.note ?? '').trim(),
                 createdAt
             };
         }
 
-        /** استخراج مصفوفة العملاء من أي صيغة تخزين (مصفوفة مباشرة أو {customers} أو {data}) */
         function extractCustomerArray(parsed) {
             if (!parsed) return [];
             if (Array.isArray(parsed)) return parsed;
@@ -615,25 +838,23 @@
             return [];
         }
 
-        /** التحقق من أن العنصر يمثل سجل عميل حقيقي قبل دمجه */
         function looksLikeCustomerItem(item) {
             if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
             const hasPhone = typeof (item.phone ?? item.mobile) === 'string' && String(item.phone ?? item.mobile).trim().length > 0;
-            const hasCar = typeof (item.car ?? item.vehicle) === 'string' && String(item.car ?? item.vehicle).trim().length > 0;
             const hasSize = typeof (item.tireSize ?? item.size ?? item.tire_size) === 'string';
-            return hasPhone || (hasCar && hasSize);
+            const hasCar = typeof (item.car ?? item.vehicle ?? item.carMake) === 'string';
+            return hasPhone || (hasSize && hasCar);
         }
 
-        /** دمج قائمة عملاء في القائمة الحالية مع منع التكرار بالمعرف أو (الجوال + السيارة) */
         function mergeUniqueCustomers(baseList, incomingList) {
             const seenIds = new Set(baseList.map(c => c.id));
-            const seenKeys = new Set(baseList.map(c => `${normalizePhone(c.phone)}|${c.car.toLowerCase()}`));
+            const seenKeys = new Set(baseList.map(c => `${normalizePhone(c.phone)}|${normalizeTireSize(c.tireSize)}|${getCustomerCarDisplay(c).toLowerCase()}`));
             let addedCount = 0;
 
             incomingList.forEach((raw, idx) => {
                 const rec = normalizeCustomerRecord(raw, idx);
                 if (!rec) return;
-                const compositeKey = `${normalizePhone(rec.phone)}|${rec.car.toLowerCase()}`;
+                const compositeKey = `${normalizePhone(rec.phone)}|${normalizeTireSize(rec.tireSize)}|${getCustomerCarDisplay(rec).toLowerCase()}`;
                 if (seenIds.has(rec.id) || (normalizePhone(rec.phone) && seenKeys.has(compositeKey))) {
                     return;
                 }
@@ -646,7 +867,7 @@
             return addedCount;
         }
 
-        /** تحميل البيانات والبحث التلقائي لترحيل أي بيانات محفوظة من نسخ سابقة على نفس النطاق */
+        /** تحميل البيانات والترحيل التلقائي من أي مفاتيح قديمة في localStorage */
         function loadAndMigrateCustomers() {
             let primaryList = [];
             try {
@@ -661,7 +882,6 @@
                 primaryList = [];
             }
 
-            // تتبع المفاتيح القديمة التي سبق ترحيلها حتى لا تعود السجلات المحذوفة لاحقاً
             let migratedKeys = [];
             try {
                 const savedTracker = localStorage.getItem(MIGRATED_KEYS_TRACKER);
@@ -672,10 +892,10 @@
             }
 
             let migratedAny = false;
-            const allKeys = Object.keys(localStorage);
+            const candidateKeys = new Set([...KNOWN_LEGACY_KEYS, ...Object.keys(localStorage)]);
 
-            allKeys.forEach(key => {
-                if (key === PRIMARY_STORAGE_KEY || key === MIGRATED_KEYS_TRACKER) return;
+            candidateKeys.forEach(key => {
+                if (key === PRIMARY_STORAGE_KEY || key === MIGRATED_KEYS_TRACKER || key === 'alaqeel_migrated_keys_v1') return;
                 if (migratedKeys.includes(key)) return;
 
                 try {
@@ -690,7 +910,7 @@
                         if (added > 0) migratedAny = true;
                     }
                 } catch (err) {
-                    // تجاهل أي مفاتيح غير صالحة أو تخص تطبيقات أخرى
+                    // تجاهل أي مفاتيح غير صالحة
                 }
             });
 
@@ -699,16 +919,13 @@
 
             try {
                 localStorage.setItem(MIGRATED_KEYS_TRACKER, JSON.stringify(migratedKeys));
-            } catch (err) {
-                // تجاهل خطأ مساحة التخزين إن وجد
-            }
+            } catch (err) {}
 
             if (migratedAny) {
-                showToast('تم استيراد عملائك السابقين تلقائياً بنجاح');
+                showToast('تم التعرف على عملائك السابقين وتحديثهم بنجاح');
             }
         }
 
-        /** حفظ القائمة الحالية في المفتاح الأساسي */
         function saveCustomers() {
             try {
                 localStorage.setItem(PRIMARY_STORAGE_KEY, JSON.stringify(customers));
@@ -718,18 +935,179 @@
         }
 
         /* ============================================================
-           التنقل بين الصفحات الكاملة (تبديل display مع التمرير للأعلى)
+           بناء قوائم شركات وموديلات السيارات السعودية (في النموذج وفي الفلتر)
+           ============================================================ */
+
+        function populateFormCarMakes() {
+            const makeSelect = document.getElementById('f-car-make');
+            const options = ['<option value="">اختر الشركة (اختياري)</option>'];
+            SAUDI_CARS.forEach(brand => {
+                options.push(`<option value="${escapeHtml(brand.make)}">${escapeHtml(brand.make)}</option>`);
+            });
+            options.push(`<option value="${OTHER_VAL}">أخرى (كتابة يدوية)</option>`);
+            makeSelect.innerHTML = options.join('');
+        }
+
+        function onFormMakeChange(preselectedModel = '', prefilledCustom = '') {
+            const makeVal = document.getElementById('f-car-make').value;
+            const modelWrap = document.getElementById('f-car-model-wrap');
+            const modelSelect = document.getElementById('f-car-model');
+            const customWrap = document.getElementById('f-custom-car-wrap');
+            const customLabel = document.getElementById('f-custom-car-label');
+            const customInput = document.getElementById('f-custom-car');
+
+            if (!makeVal) {
+                modelWrap.classList.add('hidden');
+                customWrap.classList.add('hidden');
+                modelSelect.innerHTML = '<option value="">اختر السيارة (اختياري)</option>';
+                customInput.value = '';
+                return;
+            }
+
+            if (makeVal === OTHER_VAL) {
+                modelWrap.classList.add('hidden');
+                customWrap.classList.remove('hidden');
+                customLabel.textContent = 'اكتب اسم الشركة والسيارة يدوياً';
+                customInput.placeholder = 'مثال: سيارة أخرى أو موديل خاص...';
+                customInput.value = prefilledCustom;
+                return;
+            }
+
+            // شركة محددة من السوق السعودي
+            const brandObj = SAUDI_CARS.find(b => b.make === makeVal);
+            const models = brandObj ? brandObj.models : [];
+            const opts = ['<option value="">اختر السيارة (اختياري)</option>'];
+            models.forEach(m => {
+                opts.push(`<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`);
+            });
+            opts.push(`<option value="${OTHER_VAL}">أخرى (كتابة يدوية)</option>`);
+            modelSelect.innerHTML = opts.join('');
+            modelSelect.value = preselectedModel;
+
+            modelWrap.classList.remove('hidden');
+            onFormModelChange(prefilledCustom);
+        }
+
+        function onFormModelChange(prefilledCustom = null) {
+            const makeVal = document.getElementById('f-car-make').value;
+            const modelVal = document.getElementById('f-car-model').value;
+            const customWrap = document.getElementById('f-custom-car-wrap');
+            const customLabel = document.getElementById('f-custom-car-label');
+            const customInput = document.getElementById('f-custom-car');
+
+            if (makeVal && makeVal !== OTHER_VAL && modelVal === OTHER_VAL) {
+                customWrap.classList.remove('hidden');
+                customLabel.textContent = 'اكتب اسم السيارة يدوياً';
+                customInput.placeholder = 'مثال: اسم الموديل...';
+                if (prefilledCustom !== null) customInput.value = prefilledCustom;
+            } else if (makeVal !== OTHER_VAL) {
+                customWrap.classList.add('hidden');
+                if (prefilledCustom === null) customInput.value = '';
+            }
+        }
+
+        /** تحديث قوائم فرز السيارات في محرك البحث مع عرض أعداد السيارات المسجلة بالأعلى */
+        function populateSearchCarFilters() {
+            const makeSelect = document.getElementById('filter-car-make');
+            const currentMake = makeSelect.value;
+
+            const makeCounts = {};
+            let otherCount = 0;
+            customers.forEach(c => {
+                if (c.carMake && c.carMake !== OTHER_VAL) {
+                    makeCounts[c.carMake] = (makeCounts[c.carMake] || 0) + 1;
+                } else if (c.carMake === OTHER_VAL || c.customCar) {
+                    otherCount++;
+                }
+            });
+
+            const savedMakes = Object.keys(makeCounts).sort((a, b) => makeCounts[b] - makeCounts[a]);
+            const opts = ['<option value="">كل الشركات</option>'];
+
+            if (savedMakes.length > 0 || otherCount > 0) {
+                opts.push('<optgroup label="الشركات المسجلة عندك">');
+                savedMakes.forEach(make => {
+                    opts.push(`<option value="${escapeHtml(make)}">${escapeHtml(make)} (${makeCounts[make]})</option>`);
+                });
+                if (otherCount > 0) {
+                    opts.push(`<option value="${OTHER_VAL}">أخرى (${otherCount})</option>`);
+                }
+                opts.push('</optgroup>');
+            }
+
+            opts.push('<optgroup label="كل شركات السعودية">');
+            SAUDI_CARS.forEach(brand => {
+                if (!makeCounts[brand.make]) {
+                    opts.push(`<option value="${escapeHtml(brand.make)}">${escapeHtml(brand.make)}</option>`);
+                }
+            });
+            opts.push('</optgroup>');
+
+            makeSelect.innerHTML = opts.join('');
+            makeSelect.value = currentMake;
+            populateSearchCarModels();
+        }
+
+        function populateSearchCarModels() {
+            const makeVal = document.getElementById('filter-car-make').value;
+            const modelSelect = document.getElementById('filter-car-model');
+            const currentModel = modelSelect.value;
+
+            if (!makeVal || makeVal === OTHER_VAL) {
+                modelSelect.innerHTML = '<option value="">كل السيارات</option>';
+                modelSelect.value = '';
+                modelSelect.disabled = true;
+                return;
+            }
+
+            const modelCounts = {};
+            let otherModelCount = 0;
+            customers.forEach(c => {
+                if (c.carMake === makeVal) {
+                    if (c.carModel && c.carModel !== OTHER_VAL) {
+                        modelCounts[c.carModel] = (modelCounts[c.carModel] || 0) + 1;
+                    } else if (c.customCar) {
+                        otherModelCount++;
+                    }
+                }
+            });
+
+            const brandObj = SAUDI_CARS.find(b => b.make === makeVal);
+            const allModels = brandObj ? brandObj.models : [];
+            const opts = ['<option value="">كل السيارات</option>'];
+
+            allModels.forEach(m => {
+                const cnt = modelCounts[m];
+                opts.push(`<option value="${escapeHtml(m)}">${escapeHtml(m)}${cnt ? ` (${cnt})` : ''}</option>`);
+            });
+            if (otherModelCount > 0) {
+                opts.push(`<option value="${OTHER_VAL}">أخرى (${otherModelCount})</option>`);
+            }
+
+            modelSelect.innerHTML = opts.join('');
+            modelSelect.disabled = false;
+            modelSelect.value = currentModel;
+        }
+
+        function onFilterMakeChange() {
+            document.getElementById('filter-car-model').value = '';
+            populateSearchCarModels();
+            renderList();
+        }
+
+        /* ============================================================
+           التنقل بين الصفحات الكاملة
            ============================================================ */
         function switchView(targetId) {
             ['mainView', 'formView', 'backupView'].forEach(id => {
-                const el = document.getElementById(id);
-                el.classList.toggle('hidden', id !== targetId);
+                document.getElementById(id).classList.toggle('hidden', id !== targetId);
             });
             window.scrollTo(0, 0);
         }
 
         function showMainView() {
             switchView('mainView');
+            populateSearchCarFilters();
             renderList();
         }
 
@@ -741,12 +1119,12 @@
             document.getElementById('duplicate-box').classList.add('hidden');
             document.getElementById('form-delete-btn').classList.add('hidden');
 
-            // تفريغ خانات المقاس
             document.getElementById('f-size-w').value = '';
             document.getElementById('f-size-h').value = '';
             document.getElementById('f-size-r').value = '';
+            document.getElementById('f-car-make').value = '';
+            onFormMakeChange();
 
-            // القيمة الافتراضية لعدد الكفرات للعميل الجديد هي 4
             formTireCount = 4;
             updateCountUI();
 
@@ -761,22 +1139,30 @@
             document.getElementById('form-title').textContent = 'تعديل بيانات العميل';
             document.getElementById('save-submit-btn').textContent = 'حفظ التعديلات';
             document.getElementById('f-phone').value = customer.phone || '';
-            document.getElementById('f-car').value = customer.car || '';
 
-            // تعبئة خانات المقاس الثلاث بصيغة السلاشين
+            // مقاس الكفر
             const parts = parseTireSizeParts(customer.tireSize);
             document.getElementById('f-size-w').value = parts.w;
             document.getElementById('f-size-h').value = parts.h;
             document.getElementById('f-size-r').value = parts.r;
 
-            // الحفاظ على قيمة عدد الكفرات الأصلية (أو عدم تحديدها إن كان سجلاً قديماً)
-            formTireCount = (customer.tireCount !== null && customer.tireCount !== undefined) ? customer.tireCount : null;
+            // السعر
+            document.getElementById('f-price').value = (customer.price !== null && customer.price !== undefined) ? String(customer.price) : '';
+
+            // عدد الكفرات
+            formTireCount = customer.tireCount || 4;
             updateCountUI();
 
-            document.getElementById('f-amount').value = (customer.amount !== null && customer.amount !== undefined) ? String(customer.amount) : '';
+            // بيانات السيارة
+            const makeSelect = document.getElementById('f-car-make');
+            makeSelect.value = customer.carMake || '';
+            onFormMakeChange(customer.carModel || '', customer.customCar || '');
+
+            document.getElementById('f-car-year').value = customer.carYear || '';
+            document.getElementById('f-plate').value = customer.plate || '';
             document.getElementById('f-vip').checked = Boolean(customer.isVip);
             document.getElementById('f-name').value = customer.name || '';
-            document.getElementById('f-brand').value = customer.brand || '';
+            document.getElementById('f-brand').value = customer.tireBrand || '';
             document.getElementById('f-notes').value = customer.notes || '';
 
             document.getElementById('duplicate-box').classList.add('hidden');
@@ -791,19 +1177,15 @@
         }
 
         /* ============================================================
-           تفاعلات حقول النموذج (المقاس بالسلاشين، العداد، المبلغ، الجوال)
+           تفاعلات حقول النموذج
            ============================================================ */
 
-        /** تحويل الأرقام العربية وتحديث تنبيه التكرار فور الكتابة في حقل الجوال */
         function onPhoneInput(inputEl) {
             const converted = normalizeDigits(inputEl.value).replace(/[^\d+\s-]/g, '');
-            if (inputEl.value !== converted) {
-                inputEl.value = converted;
-            }
+            if (inputEl.value !== converted) inputEl.value = converted;
             checkDuplicatePhone();
         }
 
-        /** التحقق المباشر من تكرار رقم الجوال دون إجبار المنع */
         function checkDuplicatePhone() {
             const editId = document.getElementById('edit-id').value;
             const norm = normalizePhone(document.getElementById('f-phone').value);
@@ -816,8 +1198,11 @@
 
             const existing = customers.find(c => normalizePhone(c.phone) === norm && c.id !== editId);
             if (existing) {
-                const label = existing.name ? `${existing.car} (${existing.name})` : existing.car;
-                document.getElementById('dup-info').textContent = label || existing.phone;
+                const carLabel = getCustomerCarDisplay(existing);
+                const label = existing.name
+                    ? `${existing.name}${carLabel ? ` - ${carLabel}` : ''}`
+                    : (carLabel || existing.tireSize || existing.phone);
+                document.getElementById('dup-info').textContent = label;
                 document.getElementById('open-dup-btn').onclick = () => openEditView(existing.id);
                 dupBox.classList.remove('hidden');
                 return existing;
@@ -827,7 +1212,6 @@
             return null;
         }
 
-        /** إدخال ذكي في خانات مقاس الكفر الثلاث مع انتقال تلقائي */
         function onSizeBoxInput(inputEl, maxLen, nextId) {
             const cleaned = normalizeDigits(inputEl.value).replace(/\D/g, '').slice(0, maxLen);
             inputEl.value = cleaned;
@@ -841,7 +1225,6 @@
             }
         }
 
-        /** الرجوع للخانة السابقة عند الضغط على مسح (Backspace) والخانة فارغة */
         function onSizeBoxKeydown(event, inputEl, prevId) {
             if (event.key === 'Backspace' && inputEl.value === '' && prevId) {
                 const prevEl = document.getElementById(prevId);
@@ -852,68 +1235,57 @@
             }
         }
 
-        /** تعبئة الخانات الثلاث عند اختيار مقاس جاهز */
         function pickTireSize(w, h, r) {
             document.getElementById('f-size-w').value = w;
             document.getElementById('f-size-h').value = h;
             document.getElementById('f-size-r').value = r;
         }
 
-        /** تحديث واجهة عداد عدد الكفرات */
-        function updateCountUI() {
-            const displayEl = document.getElementById('f-count-display');
-            const unitEl = document.getElementById('f-count-unit');
-
-            if (formTireCount === null) {
-                displayEl.textContent = '—';
-                unitEl.textContent = 'غير محدد (اضغط + للتحديد)';
-            } else {
-                displayEl.textContent = String(formTireCount);
-                unitEl.textContent = formatTireCountArabic(formTireCount);
-            }
-        }
-
-        /** زيادة أو إنقاص عداد عدد الكفرات بين 1 و 20 */
-        function stepTireCount(delta) {
-            if (formTireCount === null) {
-                formTireCount = delta > 0 ? 4 : 1;
-            } else {
-                formTireCount = Math.min(20, Math.max(1, formTireCount + delta));
-            }
-            updateCountUI();
-        }
-
-        /** تنظيف إدخال المبلغ وتحويل الأرقام العربية مع السماح بنقطة عشرية واحدة */
-        function onAmountInput(inputEl) {
+        function onPriceInput(inputEl) {
             let val = normalizeDigits(inputEl.value).replace(/[^0-9.]/g, '');
             const dotParts = val.split('.');
-            if (dotParts.length > 2) {
-                val = `${dotParts[0]}.${dotParts.slice(1).join('')}`;
-            }
-            if (inputEl.value !== val) {
-                inputEl.value = val;
-            }
+            if (dotParts.length > 2) val = `${dotParts[0]}.${dotParts.slice(1).join('')}`;
+            if (inputEl.value !== val) inputEl.value = val;
+        }
+
+        function onYearInput(inputEl) {
+            const val = normalizeDigits(inputEl.value).replace(/\D/g, '').slice(0, 4);
+            if (inputEl.value !== val) inputEl.value = val;
+        }
+
+        function updateCountUI() {
+            document.getElementById('f-count-display').textContent = String(formTireCount);
+            document.getElementById('f-count-unit').textContent = formatTireCountArabic(formTireCount);
+        }
+
+        function stepTireCount(delta) {
+            formTireCount = Math.min(20, Math.max(1, formTireCount + delta));
+            updateCountUI();
         }
 
         /* ============================================================
            عرض القائمة والبحث والفلترة
            ============================================================ */
+
         function setFilter(filter) {
             activeFilter = filter;
-            updateFilterButtons();
             renderList();
         }
 
         function updateFilterButtons() {
             const btnAll = document.getElementById('filter-all');
             const btnVip = document.getElementById('filter-vip');
+            const vipCount = customers.filter(c => c.isVip).length;
+
+            btnAll.textContent = `الكل (${customers.length})`;
+            btnVip.textContent = `عميل قوي ⭐ (${vipCount})`;
 
             if (activeFilter === 'all') {
-                btnAll.className = 'py-2.5 rounded-xl text-sm font-extrabold bg-navy text-white shadow-sm transition text-center';
-                btnVip.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-cardBorder transition text-center';
+                btnAll.className = 'py-2 rounded-xl text-sm font-extrabold bg-navy text-white shadow-sm transition text-center';
+                btnVip.className = 'py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-cardBorder transition text-center';
             } else {
-                btnAll.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-cardBorder transition text-center';
-                btnVip.className = 'py-2.5 rounded-xl text-sm font-extrabold bg-vipAmber text-white shadow-sm transition text-center';
+                btnAll.className = 'py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-cardBorder transition text-center';
+                btnVip.className = 'py-2 rounded-xl text-sm font-extrabold bg-vipAmber text-white shadow-sm transition text-center';
             }
         }
 
@@ -922,10 +1294,24 @@
             renderList();
         }
 
+        function clearAllFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-car-make').value = '';
+            document.getElementById('filter-car-model').value = '';
+            activeFilter = 'all';
+            populateSearchCarModels();
+            renderList();
+        }
+
         function renderList() {
+            updateFilterButtons();
+
             const rawQuery = document.getElementById('search-input').value.trim();
             const query = normalizeDigits(rawQuery).toLowerCase();
             const compactQuery = query.replace(/[\s\/\-r]/g, '');
+
+            const selectedMake = document.getElementById('filter-car-make').value;
+            const selectedModel = document.getElementById('filter-car-model').value;
 
             const clearBtn = document.getElementById('clear-search-btn');
             clearBtn.classList.toggle('hidden', rawQuery.length === 0);
@@ -935,22 +1321,46 @@
 
             const filtered = customers.filter(c => {
                 if (activeFilter === 'vip' && !c.isVip) return false;
+
+                // فرز حسب شركة السيارة
+                if (selectedMake) {
+                    if (selectedMake === OTHER_VAL) {
+                        if (c.carMake !== OTHER_VAL && !(!c.carMake && c.customCar)) return false;
+                    } else if (c.carMake !== selectedMake) {
+                        return false;
+                    }
+                }
+
+                // فرز حسب موديل السيارة
+                if (selectedModel) {
+                    if (selectedModel === OTHER_VAL) {
+                        if (c.carModel !== OTHER_VAL && !c.customCar) return false;
+                    } else if (c.carModel !== selectedModel) {
+                        return false;
+                    }
+                }
+
                 if (!query) return true;
 
-                const amountText = (c.amount !== null && c.amount !== undefined)
-                    ? `${c.amount} ${formatAmountArabic(c.amount)}`
-                    : '';
+                const carDisplay = getCustomerCarDisplay(c);
+                const priceText = (c.price !== null && c.price !== undefined) ? `${c.price} ${formatPriceArabic(c.price)}` : '';
                 const countText = c.tireCount ? `${c.tireCount} ${formatTireCountArabic(c.tireCount)}` : '';
 
                 const searchable = [
                     normalizeDigits(c.phone),
                     normalizePhone(c.phone),
-                    c.car,
+                    carDisplay,
+                    c.carMake,
+                    c.carModel,
+                    c.carYear,
+                    c.customCar,
+                    c.plate,
+                    normalizeDigits(c.plate),
                     tireSizeSearchTokens(c.tireSize),
                     c.name,
-                    c.brand,
+                    c.tireBrand,
                     c.notes,
-                    amountText,
+                    priceText,
                     countText
                 ].join(' ').toLowerCase();
 
@@ -958,6 +1368,15 @@
                 if (compactQuery.length >= 2 && tireSizeSearchTokens(c.tireSize).includes(compactQuery)) return true;
                 return false;
             });
+
+            // إظهار شريط مسح الفلتر وعدد النتائج عند وجود أي فلتر نشط
+            const hasActiveFilter = Boolean(rawQuery || selectedMake || selectedModel || activeFilter === 'vip');
+            const filterBar = document.getElementById('active-filter-bar');
+            filterBar.classList.toggle('hidden', !hasActiveFilter);
+            filterBar.classList.toggle('flex', hasActiveFilter);
+            if (hasActiveFilter) {
+                document.getElementById('matching-count-text').textContent = `النتائج المطابقة: ${filtered.length}`;
+            }
 
             const listEl = document.getElementById('customers-list');
             const emptyEl = document.getElementById('empty-state');
@@ -967,10 +1386,10 @@
                 emptyEl.classList.remove('hidden');
                 if (customers.length > 0) {
                     document.getElementById('empty-title').textContent = 'لا توجد نتائج مطابقة';
-                    document.getElementById('empty-desc').textContent = 'جرّب البحث برقم جوال أو اسم سيارة أو مقاس آخر.';
+                    document.getElementById('empty-desc').textContent = 'جرّب تغيير البحث أو مسح فلتر السيارة.';
                 } else {
                     document.getElementById('empty-title').textContent = 'لا يوجد عملاء مسجلين بعد';
-                    document.getElementById('empty-desc').textContent = 'اضغط على زر تسجيل عميل جديد بالأسفل لإضافة أول عميل.';
+                    document.getElementById('empty-desc').textContent = 'اضغط على زر «تسجيل عميل جديد» بالأسفل لإضافة أول عميل.';
                 }
                 return;
             }
@@ -978,42 +1397,56 @@
             emptyEl.classList.add('hidden');
 
             listEl.innerHTML = filtered.map(c => {
+                const carTitle = getCustomerCarDisplay(c);
+                const mainTitle = carTitle || c.name || formatPhoneDisplay(c.phone);
+                const showNameSub = Boolean(carTitle && c.name);
                 const cardBorder = c.isVip ? 'border-amber-300 ring-1 ring-amber-200/80' : 'border-cardBorder';
+
                 const vipBadge = c.isVip
-                    ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-vipBg text-amber-800 border border-amber-300">عميل قوي ⭐</span>`
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-extrabold bg-vipBg text-amber-800 border border-amber-300">عميل قوي ⭐</span>`
                     : '';
 
-                // شارات تفاصيل الكفر (المقاس + العدد + المبلغ + الماركة)
-                const detailBadges = [];
-                if (c.tireCount) {
-                    detailBadges.push(`<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-navy border border-cardBorder">${escapeHtml(formatTireCountArabic(c.tireCount))}</span>`);
-                }
-                if (c.amount !== null && c.amount !== undefined && c.amount !== '') {
-                    detailBadges.push(`<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">${escapeHtml(formatAmountArabic(c.amount))}</span>`);
-                }
-                if (c.brand) {
-                    detailBadges.push(`<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-cardBorder">${escapeHtml(c.brand)}</span>`);
-                }
+                const plateBadge = c.plate
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-white border-2 border-navy text-navy text-xs font-extrabold tracking-wide shadow-xs">
+                            <span class="w-1.5 h-3.5 rounded-xs bg-emerald-600 inline-block"></span>
+                            <span>${escapeHtml(c.plate)}</span>
+                       </span>`
+                    : '';
 
                 return `
-                <article onclick="openEditView('${escapeHtml(c.id)}')"
-                    class="bg-white rounded-2xl p-4 border ${cardBorder} shadow-sm space-y-3 cursor-pointer active:scale-[0.99] transition">
-
-                    <!-- الصف العلوي: السيارة + الاسم + شارة VIP + شارة مقاس الكفر -->
+                <article class="bg-white rounded-2xl p-4 border ${cardBorder} shadow-sm space-y-3">
+                    <!-- الصف العلوي: عنوان البطاقة + VIP + شارة مقاس الكفر -->
                     <div class="flex items-start justify-between gap-2.5">
                         <div class="min-w-0 space-y-1">
                             <div class="flex items-center flex-wrap gap-1.5">
-                                <h3 class="text-base font-extrabold text-navy leading-snug break-words">${escapeHtml(c.car)}</h3>
+                                <h3 class="text-base font-extrabold text-navy leading-snug break-words">${escapeHtml(mainTitle)}</h3>
                                 ${vipBadge}
                             </div>
-                            ${c.name ? `<p class="text-sm font-bold text-slate-600 truncate">${escapeHtml(c.name)}</p>` : ''}
+                            ${showNameSub ? `<p class="text-sm font-bold text-slate-600 truncate">${escapeHtml(c.name)}</p>` : ''}
                         </div>
-                        <span dir="ltr" class="shrink-0 px-3 py-1.5 rounded-xl bg-navy text-white text-xs font-extrabold tracking-wide shadow-sm">
+                        <span dir="ltr" class="shrink-0 px-3 py-1.5 rounded-xl bg-navy text-white text-xs font-extrabold tracking-wide shadow-sm font-mono">
                             ${escapeHtml(normalizeTireSize(c.tireSize))}
                         </span>
                     </div>
 
-                    <!-- صف رقم الجوال النظيف + زر نسخ فقط -->
+                    <!-- شارات السعر + عدد الكفرات + الماركة + لوحة السيارة -->
+                    <div class="flex items-center flex-wrap gap-1.5">
+                        ${(c.price !== null && c.price !== undefined) ? `
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                ${escapeHtml(formatPriceArabic(c.price))}
+                            </span>` : ''}
+                        ${c.tireCount ? `
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-navy border border-cardBorder">
+                                ${escapeHtml(formatTireCountArabic(c.tireCount))}
+                            </span>` : ''}
+                        ${plateBadge}
+                        ${c.tireBrand ? `
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-pageBg text-slate-600 border border-cardBorder">
+                                ${escapeHtml(c.tireBrand)}
+                            </span>` : ''}
+                    </div>
+
+                    <!-- صف رقم الجوال + زر نسخ فقط -->
                     <div class="flex items-center justify-between gap-2 bg-pageBg rounded-xl px-3.5 py-2 border border-cardBorder/80">
                         <span dir="ltr" class="text-base font-extrabold text-navy tracking-wide">${escapeHtml(formatPhoneDisplay(c.phone))}</span>
                         <button type="button" onclick="copyPhone(event, '${escapeHtml(c.phone)}')"
@@ -1022,13 +1455,6 @@
                         </button>
                     </div>
 
-                    <!-- شارات العدد والمبلغ وماركة الكفر إن وجدت -->
-                    ${detailBadges.length > 0 ? `
-                        <div class="flex items-center flex-wrap gap-1.5">
-                            ${detailBadges.join('')}
-                        </div>
-                    ` : ''}
-
                     <!-- الملاحظات إن وجدت -->
                     ${c.notes ? `
                         <p class="text-sm text-slate-600 bg-pageBg rounded-xl px-3 py-2 border border-cardBorder/70 leading-relaxed break-words">
@@ -1036,21 +1462,24 @@
                         </p>
                     ` : ''}
 
-                    <!-- التذييل: تاريخ التسجيل + أيقونة التعديل -->
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-400">
-                        <span class="inline-flex items-center gap-1 font-bold text-slate-500">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487a2.1 2.1 0 1 1 2.97 2.97L7.5 19.79 3 21l1.21-4.5L16.862 4.487Z" />
-                            </svg>
-                            <span>تعديل</span>
-                        </span>
-                        ${c.createdAt ? `<span dir="ltr" class="font-medium">${escapeHtml(c.createdAt)}</span>` : ''}
+                    <!-- التذييل: تعديل + حذف + تاريخ التسجيل -->
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openEditView('${escapeHtml(c.id)}')"
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-navy font-extrabold transition">
+                                <span>تعديل</span>
+                            </button>
+                            <button type="button" onclick="confirmDeleteById('${escapeHtml(c.id)}')"
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-600 font-bold transition">
+                                <span>حذف</span>
+                            </button>
+                        </div>
+                        ${c.createdAt ? `<span dir="ltr" class="text-slate-400 font-medium">${escapeHtml(c.createdAt)}</span>` : ''}
                     </div>
                 </article>`;
             }).join('');
         }
 
-        /** نسخ رقم الجوال باستخدام execCommand لضمان التوافق داخل جميع المتصفحات */
         function copyPhone(event, phone) {
             event.stopPropagation();
             const temp = document.createElement('textarea');
@@ -1073,67 +1502,73 @@
         /* ============================================================
            حفظ وتعديل وحذف العميل
            ============================================================ */
+
         function handleSaveCustomer(event) {
             event.preventDefault();
 
             const phoneEl = document.getElementById('f-phone');
-            const carEl = document.getElementById('f-car');
             const wEl = document.getElementById('f-size-w');
             const hEl = document.getElementById('f-size-h');
             const rEl = document.getElementById('f-size-r');
-            const amountEl = document.getElementById('f-amount');
+            const priceEl = document.getElementById('f-price');
 
             const phoneVal = normalizeDigits(phoneEl.value).trim();
-            const carVal = carEl.value.trim();
             const wVal = normalizeDigits(wEl.value).replace(/\D/g, '');
             const hVal = normalizeDigits(hEl.value).replace(/\D/g, '');
             const rVal = normalizeDigits(rEl.value).replace(/\D/g, '');
+            const rawPrice = normalizeDigits(priceEl.value).replace(/[^0-9.]/g, '');
+            const parsedPrice = rawPrice !== '' ? parseFloat(rawPrice) : NaN;
 
+            // التحقق من الحقول الإلزامية الثلاثة فقط
             if (!phoneVal) {
                 showToast('فضلاً أدخل رقم الجوال');
                 phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 phoneEl.focus();
                 return;
             }
-            if (!carVal) {
-                showToast('فضلاً أدخل السيارة / الموتر');
-                carEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                carEl.focus();
-                return;
-            }
             if (!wVal || !hVal || !rVal) {
-                showToast('فضلاً أكمل مقاس الكفرات (العرض / الطول / الجنط)');
+                showToast('فضلاً أكمل مقاس الكفر (العرض / الطول / الجنط)');
                 const missingEl = !wVal ? wEl : (!hVal ? hEl : rEl);
                 missingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 missingEl.focus();
                 return;
             }
+            if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
+                showToast('فضلاً أدخل السعر بالريال بشكل صحيح');
+                priceEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                priceEl.focus();
+                return;
+            }
 
-            const sizeVal = `${wVal}/${hVal}/${rVal}`;
+            const carMake = document.getElementById('f-car-make').value;
+            const carModel = (carMake && carMake !== OTHER_VAL) ? document.getElementById('f-car-model').value : '';
+            const customCar = (carMake === OTHER_VAL || carModel === OTHER_VAL)
+                ? document.getElementById('f-custom-car').value.trim()
+                : '';
 
-            // معالجة المبلغ الاختياري
-            const rawAmount = normalizeDigits(amountEl.value).replace(/[^0-9.]/g, '');
-            const parsedAmount = rawAmount !== '' ? parseFloat(rawAmount) : null;
-            const amountVal = (parsedAmount !== null && Number.isFinite(parsedAmount)) ? parsedAmount : null;
-
-            const editId = document.getElementById('edit-id').value;
             const payload = {
                 phone: phoneVal,
-                car: carVal,
-                tireSize: sizeVal,
+                tireSize: `${wVal}/${hVal}/${rVal}`,
+                tireWidth: wVal,
+                tireAspect: hVal,
+                tireRim: rVal,
+                price: parsedPrice,
                 tireCount: formTireCount,
-                amount: amountVal,
+                carMake,
+                carModel,
+                carYear: normalizeDigits(document.getElementById('f-car-year').value).replace(/\D/g, '').slice(0, 4),
+                customCar,
+                plate: document.getElementById('f-plate').value.trim(),
                 isVip: document.getElementById('f-vip').checked,
                 name: document.getElementById('f-name').value.trim(),
-                brand: document.getElementById('f-brand').value.trim(),
+                tireBrand: document.getElementById('f-brand').value.trim(),
                 notes: document.getElementById('f-notes').value.trim()
             };
 
+            const editId = document.getElementById('edit-id').value;
             if (editId) {
                 const idx = customers.findIndex(c => c.id === editId);
-                if (idx !== -1) {
-                    customers[idx] = { ...customers[idx], ...payload };
-                }
+                if (idx !== -1) customers[idx] = { ...customers[idx], ...payload };
                 showToast('تم حفظ التعديلات بنجاح');
             } else {
                 customers.unshift({
@@ -1148,21 +1583,20 @@
             showMainView();
         }
 
-        function confirmDeleteFromForm() {
-            const editId = document.getElementById('edit-id').value;
-            if (!editId) return;
-            const target = customers.find(c => c.id === editId);
+        function confirmDeleteById(id) {
+            const target = customers.find(c => c.id === id);
             if (!target) return;
+            const label = getCustomerCarDisplay(target) || target.name || formatPhoneDisplay(target.phone);
 
             openConfirmDialog(
                 'حذف العميل',
-                `هل أنت متأكد من حذف سجل "${target.car}" (${formatPhoneDisplay(target.phone)}) نهائياً؟`,
+                `هل أنت متأكد من حذف سجل "${label}" (${formatPhoneDisplay(target.phone)}) نهائياً؟`,
                 [
                     {
                         label: 'نعم، احذف',
                         cls: 'flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-extrabold active:scale-95 transition',
                         onClick: () => {
-                            customers = customers.filter(c => c.id !== editId);
+                            customers = customers.filter(c => c.id !== id);
                             saveCustomers();
                             showMainView();
                             showToast('تم حذف العميل');
@@ -1177,14 +1611,19 @@
             );
         }
 
+        function confirmDeleteFromForm() {
+            const editId = document.getElementById('edit-id').value;
+            if (editId) confirmDeleteById(editId);
+        }
+
         /* ============================================================
            النسخ الاحتياطي والاستعادة وتصدير إكسل (CSV)
            ============================================================ */
+
         async function shareOrDownloadFile(content, filename, mimeType, shareTitle) {
             const blob = new Blob([content], { type: mimeType });
             const file = new File([blob], filename, { type: mimeType });
 
-            // استخدام نافذة المشاركة في الآيفون للحفظ المباشر في قوقل درايف أو الملفات
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 try {
                     await navigator.share({ title: shareTitle, files: [file] });
@@ -1195,7 +1634,6 @@
                 }
             }
 
-            // البديل التلقائي بالتنزيل المباشر
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -1212,7 +1650,7 @@
             const filename = `alaqeel-customers-${today}.json`;
             const data = JSON.stringify({
                 shop: 'العقيل للكفرات',
-                version: 2,
+                version: 3,
                 exportedAt: new Date().toISOString(),
                 customers: customers
             }, null, 2);
@@ -1230,32 +1668,41 @@
 
             const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
             const headers = [
-                'الاسم',
                 'رقم الجوال',
-                'السيارة',
-                'مقاس الكفرات',
+                'اسم العميل',
+                'شركة السيارة',
+                'موديل السيارة',
+                'السنة',
+                'لوحة السيارة',
+                'مقاس الكفر',
                 'عدد الكفرات',
-                'المبلغ (ريال)',
-                'ماركة الكفرات',
+                'السعر (ريال)',
+                'ماركة الكفر',
                 'عميل قوي',
                 'ملاحظات',
                 'تاريخ التسجيل'
             ];
 
-            const rows = customers.map(c => [
-                csvCell(c.name),
-                csvCell(c.phone),
-                csvCell(c.car),
-                csvCell(normalizeTireSize(c.tireSize)),
-                csvCell(c.tireCount ?? ''),
-                csvCell(c.amount ?? ''),
-                csvCell(c.brand),
-                csvCell(c.isVip ? 'نعم' : 'لا'),
-                csvCell(c.notes),
-                csvCell(c.createdAt)
-            ].join(','));
+            const rows = customers.map(c => {
+                const makeOut = c.carMake === OTHER_VAL ? 'أخرى' : (c.carMake || '');
+                const modelOut = (c.carModel === OTHER_VAL || c.carMake === OTHER_VAL) ? (c.customCar || '') : (c.carModel || '');
+                return [
+                    csvCell(c.phone),
+                    csvCell(c.name),
+                    csvCell(makeOut),
+                    csvCell(modelOut),
+                    csvCell(c.carYear),
+                    csvCell(c.plate),
+                    csvCell(normalizeTireSize(c.tireSize)),
+                    csvCell(c.tireCount ?? ''),
+                    csvCell(c.price ?? ''),
+                    csvCell(c.tireBrand),
+                    csvCell(c.isVip ? 'نعم' : 'لا'),
+                    csvCell(c.notes),
+                    csvCell(c.createdAt)
+                ].join(',');
+            });
 
-            // UTF-8 BOM لضمان ظهور النص العربي بشكل سليم في Excel
             const csvContent = '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\r\n');
             await shareOrDownloadFile(csvContent, filename, 'text/csv;charset=utf-8;', 'جدول عملاء العقيل للكفرات');
         }
@@ -1288,7 +1735,6 @@
                                 onClick: () => {
                                     const added = mergeUniqueCustomers(customers, validItems);
                                     saveCustomers();
-                                    document.getElementById('backup-count-text').textContent = formatTotalCustomersArabic(customers.length);
                                     showToast(`تم دمج ${added} عميل جديد بنجاح`);
                                     showMainView();
                                 }
@@ -1299,7 +1745,6 @@
                                 onClick: () => {
                                     customers = validItems;
                                     saveCustomers();
-                                    document.getElementById('backup-count-text').textContent = formatTotalCustomersArabic(customers.length);
                                     showToast(`تمت استعادة ${validItems.length} عميل بنجاح`);
                                     showMainView();
                                 }
@@ -1318,6 +1763,7 @@
         /* ============================================================
            نافذة التأكيد المخصصة والإشعارات
            ============================================================ */
+
         function openConfirmDialog(title, message, buttons) {
             const dialog = document.getElementById('confirm-dialog');
             document.getElementById('confirm-title').textContent = title;
@@ -1353,8 +1799,9 @@
 
         /* تهيئة التطبيق عند فتح الصفحة */
         window.onload = function () {
+            populateFormCarMakes();
             loadAndMigrateCustomers();
-            updateFilterButtons();
+            populateSearchCarFilters();
             renderList();
         };
     </script>
